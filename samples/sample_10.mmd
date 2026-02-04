@@ -1,0 +1,38 @@
+flowchart TD
+    Start([User Access Request]) --> Auth{Authentication}
+    
+    Auth -->|Browser Login| AADBrowser[aadBrowserLogin]
+    Auth -->|Token Login| TokenLogin[tokenLogin]
+    Auth -->|AAD Token| AADToken[aadTokenLogin]
+    Auth -->|OIDC| OIDC[oidcTokenAuthorization]
+    
+    AADBrowser --> Session[Session Created]
+    TokenLogin --> Session
+    AADToken --> Session
+    OIDC --> Session
+    
+    Session --> Activities{Platform Activities}
+    
+    Activities --> Clusters[Cluster Operations]
+    Activities --> Jobs[Job Execution]
+    Activities --> Notebooks[Notebook Work]
+    Activities --> Secrets[Secret Access]
+    Activities --> Unity[Unity Catalog]
+    
+    Secrets --> GetSecret[getSecret<br/>Retrieve credentials]
+    Secrets --> PutSecret[putSecret<br/>Store credentials]
+    Secrets --> ListSecret[listSecrets<br/>Enumerate secrets]
+    
+    GetSecret -.->|Used for| ClusterAuth[Cluster Authentication]
+    GetSecret -.->|Used for| JobAuth[Job Authentication]
+    GetSecret -.->|Used for| ExtServices[External Services]
+    
+    ClusterAuth --> Clusters
+    JobAuth --> Jobs
+    
+    Session --> TokenGC[garbageCollectDbToken<br/>Token Cleanup]
+    
+    style Auth fill:#e1f5ff
+    style Session fill:#fff4e1
+    style Secrets fill:#ffe1e1
+    style GetSecret fill:#ffcccc

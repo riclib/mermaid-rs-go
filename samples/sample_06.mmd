@@ -1,0 +1,15 @@
+sequenceDiagram
+    participant Trigger
+    participant Unity Catalog
+    participant Metadata Store
+    
+    Note over Trigger: Activity Detected<br/>(User queries, schema changes, etc.)
+    Trigger->>Unity Catalog: Initiate Snapshot
+    Unity Catalog->>Unity Catalog: Burst: Multiple snapshots<br/>within seconds
+    Unity Catalog->>Metadata Store: Store snapshot batch
+    
+    Note over Trigger,Metadata Store: Quiet Period (minutes to hours)
+    
+    Note over Trigger: Next Activity Detected
+    Trigger->>Unity Catalog: Initiate Snapshot
+    Unity Catalog->>Unity Catalog: Another burst

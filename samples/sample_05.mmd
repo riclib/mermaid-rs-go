@@ -1,0 +1,14 @@
+flowchart TD
+    A[User/System Request] --> B[Authorization Evaluation]
+    B -->|authzEval| C{Access Granted?}
+    C -->|Yes| D[Get Metastore Info]
+    D --> E[Get Table Metadata]
+    E -->|getTable| F[Generate Temporary Credentials]
+    F -->|generateTemporaryTableCredential| G[Access Data]
+    C -->|No| H[Access Denied]
+    
+    I[Background Process] --> J[Metadata & Permissions Snapshot]
+    J --> K[Update Catalog State]
+    
+    L[External Data Access] --> M[Get External Location]
+    M --> N[Validate Storage Credentials]

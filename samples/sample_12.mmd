@@ -1,0 +1,9 @@
+flowchart TD
+    A[Service Account Runs Job/Notebook] --> B{Try to get pip-index-url}
+    B --> C[Query Secret Scope:<br/>databricks-package-management]
+    C --> D[Secret Not Found]
+    D --> E[Error 3002]
+    E --> F[Job/Process Fails or Falls Back]
+    
+    style D fill:#ff6b6b
+    style E fill:#ff6b6b

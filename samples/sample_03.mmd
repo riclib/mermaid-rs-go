@@ -1,0 +1,14 @@
+sequenceDiagram
+    participant User
+    participant UC as Unity Catalog
+    participant Meta as Metastore
+    participant Storage as Data Storage
+    
+    User->>UC: Request Table Access
+    UC->>UC: authzEval (check permissions)
+    UC->>Meta: getTable (fetch metadata)
+    Meta-->>UC: Table details
+    UC->>UC: generateTemporaryTableCredential
+    UC-->>User: Access token
+    User->>Storage: Read/Write with token
+    UC->>UC: metadataAndPermissionsSnapshot (audit)

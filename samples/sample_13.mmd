@@ -1,0 +1,6 @@
+flowchart LR
+  A[Client/Job starts access] --> B[authzEval<br/>permission check]
+  B --> C[getTable<br/>fetch table metadata]
+  C --> D[generateTemporaryTableCredential<br/>issue short-lived creds]
+  D --> E[Data plane access occurs<br/>(not always logged in UC view)]
+  C --> F[getTagSubentityAssignments<br/>tags/metadata enrichment (optional)]

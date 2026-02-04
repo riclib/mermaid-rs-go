@@ -1,0 +1,14 @@
+flowchart LR
+  subgraph Background/Governance
+    S[metadataAndPermissionsSnapshot] --> S
+  end
+
+  subgraph Interactive / Data Access
+    A[authzEval] --> A
+    A --> T[getTable]
+    T --> C[generateTemporaryTableCredential]
+    C --> T
+    T --> T
+  end
+
+  T --> G[getTagSubentityAssignments]

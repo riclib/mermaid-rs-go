@@ -1,0 +1,19 @@
+sequenceDiagram
+    participant User as User/Service Account
+    participant UC as Unity Catalog
+    participant Auth as Authorization
+    participant Storage as Storage Layer
+
+    User->>UC: getTable Request
+    UC->>Auth: authzEval (Check Permissions)
+    Auth-->>UC: Authorization Result
+    UC-->>User: Table Metadata
+    
+    User->>UC: generateTemporaryTableCredential
+    UC->>Auth: Validate Access
+    Auth-->>UC: Permission Granted
+    UC->>Storage: Generate SAS Token
+    Storage-->>UC: Credential Created
+    UC-->>User: Temporary Credentials
+    
+    User->>Storage: Access Table Data

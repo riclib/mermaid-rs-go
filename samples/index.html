@@ -1,0 +1,862 @@
+<!DOCTYPE html>
+<html>
+<head>
+	<meta charset="UTF-8">
+	<title>Mermaid Rendering Comparison</title>
+	<style>
+		* { box-sizing: border-box; }
+		body {
+			font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+			margin: 0; padding: 20px;
+			background: #f5f5f5;
+		}
+		h1 { margin-bottom: 10px; }
+		.stats { margin-bottom: 20px; color: #666; }
+		table {
+			width: 100%;
+			border-collapse: collapse;
+			background: white;
+			box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+			table-layout: fixed;
+		}
+		th, td {
+			border: 1px solid #ddd;
+			padding: 12px;
+			vertical-align: top;
+		}
+		th {
+			background: #333;
+			color: white;
+			text-align: left;
+			position: sticky;
+			top: 0;
+			z-index: 10;
+		}
+		.name { width: 150px; }
+		.render { width: 45%; }
+		.render-container {
+			height: 300px;
+			overflow: auto;
+			display: flex;
+			align-items: center;
+			justify-content: center;
+			background: #fafafa;
+			border-radius: 4px;
+		}
+		.render-container svg {
+			max-width: 100%;
+			max-height: 280px;
+		}
+		pre.source {
+			background: #2d2d2d;
+			color: #f8f8f2;
+			padding: 8px;
+			overflow-x: auto;
+			font-size: 11px;
+			margin: 0;
+			white-space: pre-wrap;
+			max-height: 200px;
+			overflow-y: auto;
+		}
+		pre.mermaid {
+			background: transparent;
+			margin: 0;
+			padding: 0;
+		}
+		details { margin-top: 8px; }
+		summary { cursor: pointer; color: #0066cc; font-size: 12px; }
+		tr:nth-child(even) td { background: #f9f9f9; }
+		tr:nth-child(even) .render-container { background: #f0f0f0; }
+	</style>
+</head>
+<body>
+	<h1>Mermaid Rendering Comparison</h1>
+	<p class="stats">16 samples from database | Rust renderer vs mermaid.js</p>
+	<table>
+		<thead>
+			<tr>
+				<th>Sample</th>
+				<th>mermaid-rs-go (Rust)</th>
+				<th>mermaid.js (Browser)</th>
+			</tr>
+		</thead>
+		<tbody>
+		<tr id="sample_01">
+			<td class="name">
+				<strong>sample_01</strong> ✅
+				<details>
+					<summary>Source</summary>
+					<pre class="source">flowchart TD
+    Root[Audit Events] --&gt; Auth[Authentication]
+    Root --&gt; Notebooks[Notebook Operations]
+    Root --&gt; Clusters[Cluster Management]
+    Root --&gt; Data[Data Access]
+    Root --&gt; Unity[Unity Catalog]
+    Root --&gt; Jobs[Job Operations]
+    Root --&gt; Secrets[Secret Management]
+    Root --&gt; Authz[Authorization]
+    
+    Auth --&gt; Auth1[aadBrowserLogin]
+    Auth --&gt; Auth2[aadTokenLogin]
+    Auth --&gt; Auth3[tokenLogin]
+    Auth --&gt; Auth4[login]
+    Auth --&gt; Auth5[userLogin]
+    Auth --&gt; Auth6[dbfsTokenOAuthAuthz]
+    
+    Notebooks --&gt; NB1[createNotebook]
+    Notebooks --&gt; NB2[modifyNotebook]
+    Notebooks --&gt; NB3[deleteNotebook]
+    Notebooks --&gt; NB4[attachNotebook]
+    Notebooks --&gt; NB5[detachNotebook]
+    Notebooks --&gt; NB6[runCommand]
+    Notebooks --&gt; NB7[executedCommand]
+    
+    Clusters --&gt; CL1[createCluster]
+    Clusters --&gt; CL2[editCluster]
+    Clusters --&gt; CL3[deleteCluster]
+    Clusters --&gt; CL4[startCluster]
+    Clusters --&gt; CL5[restartCluster]
+    Clusters --&gt; CL6[permanentDeleteCluster]
+    Clusters --&gt; CL7[resizeCluster]
+    
+    Data --&gt; D1[sqlQuery]
+    Data --&gt; D2[getTable]
+    Data --&gt; D3[read]
+    Data --&gt; D4[downloadLargeResults]
+    Data --&gt; D5[downloadNotebookResults]
+    Data --&gt; D6[sparkSession]
+    
+    Unity --&gt; UC1[createCatalog]
+    Unity --&gt; UC2[createSchema]
+    Unity --&gt; UC3[createTable]
+    Unity --&gt; UC4[updateTable]
+    Unity --&gt; UC5[deleteTable]
+    Unity --&gt; UC6[generateTemporaryTableCredential]
+    Unity --&gt; UC7[getTable]
+    Unity --&gt; UC8[list]
+    
+    Jobs --&gt; J1[createJob]
+    Jobs --&gt; J2[deleteJob]
+    Jobs --&gt; J3[resetJob]
+    Jobs --&gt; J4[runNow]
+    Jobs --&gt; J5[submit]
+    
+    Secrets --&gt; S1[getSecret]
+    Secrets --&gt; S2[createSecret]
+    Secrets --&gt; S3[deleteSecret]
+    Secrets --&gt; S4[listSecrets]
+    
+    Authz --&gt; AZ1[authzEval]
+    Authz --&gt; AZ2[metadataAndPermissionsSnapshot]
+    Authz --&gt; AZ3[UnityCatalogValidateArtifactAllowlist]</pre>
+				</details>
+			</td>
+			<td class="render">
+				<div class="render-container"><svg xmlns="http://www.w3.org/2000/svg" width="9933.713" height="278" viewBox="0 0 9933.713 278"><rect x="0" y="0" width="9933.713" height="278" fill="#FFFFFF"/><defs><marker id="arrow-0" viewBox="0 0 10 10" refX="5" refY="5" markerUnits="userSpaceOnUse" markerWidth="8" markerHeight="8" orient="auto"><path d="M 0 0 L 10 5 L 0 10 z" fill="#7A8AA6"/></marker><marker id="arrow-start-0" viewBox="0 0 10 10" refX="4.5" refY="5" markerUnits="userSpaceOnUse" markerWidth="8" markerHeight="8" orient="auto"><path d="M 0 5 L 10 10 L 10 0 z" fill="#7A8AA6"/></marker></defs><path d="M 5646.989,62.000C5646.989,70.333,6483.673,82.833,5646.989,87.000C4810.306,91.167,1463.572,82.833,626.888,87.000C-209.795,91.167,626.888,103.667,626.888,112.000" fill="none" stroke="#7A8AA6" stroke-width="2" marker-end="url(#arrow-0)"   stroke-linecap="round" stroke-linejoin="round" /><path d="M 5661.325,62.000C5661.325,70.333,6263.535,82.833,5661.325,87.000C5059.115,91.167,2650.274,82.833,2048.064,87.000C1445.854,91.167,2048.064,103.667,2048.064,112.000" fill="none" stroke="#7A8AA6" stroke-width="2" marker-end="url(#arrow-0)"   stroke-linecap="round" stroke-linejoin="round" /><path d="M 5675.661,62.000C5675.661,70.333,6026.945,82.833,5675.661,87.000C5324.377,91.167,3919.244,82.833,3567.960,87.000C3216.677,91.167,3567.960,103.667,3567.960,112.000" fill="none" stroke="#7A8AA6" stroke-width="2" marker-end="url(#arrow-0)"   stroke-linecap="round" stroke-linejoin="round" /><path d="M 5689.997,62.000C5689.997,70.333,5820.953,82.833,5689.997,87.000C5559.041,91.167,5035.217,82.833,4904.261,87.000C4773.305,91.167,4904.261,103.667,4904.261,112.000" fill="none" stroke="#7A8AA6" stroke-width="2" marker-end="url(#arrow-0)"   stroke-linecap="round" stroke-linejoin="round" /><path d="M 5704.333,62.000C5704.333,70.333,5572.397,82.833,5704.333,87.000C5836.269,91.167,6364.013,82.833,6495.949,87.000C6627.885,91.167,6495.949,103.667,6495.949,112.000" fill="none" stroke="#7A8AA6" stroke-width="2" marker-end="url(#arrow-0)"   stroke-linecap="round" stroke-linejoin="round" /><path d="M 5718.669,62.000C5718.669,70.333,5367.036,82.833,5718.669,87.000C6070.302,91.167,7476.832,82.833,7828.465,87.000C8180.098,91.167,7828.465,103.667,7828.465,112.000" fill="none" stroke="#7A8AA6" stroke-width="2" marker-end="url(#arrow-0)"   stroke-linecap="round" stroke-linejoin="round" /><path d="M 5733.005,62.000C5733.005,70.333,5250.112,82.833,5733.005,87.000C6215.898,91.167,8147.471,82.833,8630.364,87.000C9113.258,91.167,8630.364,103.667,8630.364,112.000" fill="none" stroke="#7A8AA6" stroke-width="2" marker-end="url(#arrow-0)"   stroke-linecap="round" stroke-linejoin="round" /><path d="M 5747.341,62.000C5747.341,70.333,5140.632,82.833,5747.341,87.000C6354.049,91.167,8780.884,82.833,9387.593,87.000C9994.302,91.167,9387.593,103.667,9387.593,112.000" fill="none" stroke="#7A8AA6" stroke-width="2" marker-end="url(#arrow-0)"   stroke-linecap="round" stroke-linejoin="round" /><path d="M 576.128,166.000C576.128,174.333,654.995,186.833,576.128,191.000C497.261,195.167,181.795,186.833,102.928,191.000C24.061,195.167,102.928,207.667,102.928,216.000" fill="none" stroke="#7A8AA6" stroke-width="2" marker-end="url(#arrow-0)"   stroke-linecap="round" stroke-linejoin="round" /><path d="M 596.432,166.000C596.432,174.333,640.045,186.833,596.432,191.000C552.819,195.167,378.365,186.833,334.752,191.000C291.139,195.167,334.752,207.667,334.752,216.000" fill="none" stroke="#7A8AA6" stroke-width="2" marker-end="url(#arrow-0)"   stroke-linecap="round" stroke-linejoin="round" /><path d="M 616.736,166.000C616.736,174.333,629.105,186.833,616.736,191.000C604.367,195.167,554.889,186.833,542.520,191.000C530.151,195.167,542.520,207.667,542.520,216.000" fill="none" stroke="#7A8AA6" stroke-width="2" marker-end="url(#arrow-0)"   stroke-linecap="round" stroke-linejoin="round" /><path d="M 637.040,166.000C637.040,174.333,624.671,186.833,637.040,191.000C649.409,195.167,698.887,186.833,711.256,191.000C723.625,195.167,711.256,207.667,711.256,216.000" fill="none" stroke="#7A8AA6" stroke-width="2" marker-end="url(#arrow-0)"   stroke-linecap="round" stroke-linejoin="round" /><path d="M 657.344,166.000C657.344,174.333,620.921,186.833,657.344,191.000C693.767,195.167,839.457,186.833,875.880,191.000C912.303,195.167,875.880,207.667,875.880,216.000" fill="none" stroke="#7A8AA6" stroke-width="2" marker-end="url(#arrow-0)"   stroke-linecap="round" stroke-linejoin="round" /><path d="M 677.648,166.000C677.648,174.333,606.132,186.833,677.648,191.000C749.164,195.167,1035.228,186.833,1106.744,191.000C1178.260,195.167,1106.744,207.667,1106.744,216.000" fill="none" stroke="#7A8AA6" stroke-width="2" marker-end="url(#arrow-0)"   stroke-linecap="round" stroke-linejoin="round" /><path d="M 1975.488,166.000C1975.488,174.333,2078.073,186.833,1975.488,191.000C1872.903,195.167,1462.562,186.833,1359.976,191.000C1257.391,195.167,1359.976,207.667,1359.976,216.000" fill="none" stroke="#7A8AA6" stroke-width="2" marker-end="url(#arrow-0)"   stroke-linecap="round" stroke-linejoin="round" /><path d="M 1999.680,166.000C1999.680,174.333,2067.888,186.833,1999.680,191.000C1931.472,195.167,1658.640,186.833,1590.432,191.000C1522.224,195.167,1590.432,207.667,1590.432,216.000" fill="none" stroke="#7A8AA6" stroke-width="2" marker-end="url(#arrow-0)"   stroke-linecap="round" stroke-linejoin="round" /><path d="M 2023.872,166.000C2023.872,174.333,2057.760,186.833,2023.872,191.000C1989.984,195.167,1854.432,186.833,1820.544,191.000C1786.656,195.167,1820.544,207.667,1820.544,216.000" fill="none" stroke="#7A8AA6" stroke-width="2" marker-end="url(#arrow-0)"   stroke-linecap="round" stroke-linejoin="round" /><path d="M 2048.064,166.000C2048.064,174.333,2048.064,186.833,2048.064,191.000C2048.064,195.167,2048.064,186.833,2048.064,191.000C2048.064,195.167,2048.064,207.667,2048.064,216.000" fill="none" stroke="#7A8AA6" stroke-width="2" marker-end="url(#arrow-0)"   stroke-linecap="round" stroke-linejoin="round" /><path d="M 2072.256,166.000C2072.256,174.333,2037.944,186.833,2072.256,191.000C2106.568,195.167,2243.816,186.833,2278.128,191.000C2312.440,195.167,2278.128,207.667,2278.128,216.000" fill="none" stroke="#7A8AA6" stroke-width="2" marker-end="url(#arrow-0)"   stroke-linecap="round" stroke-linejoin="round" /><path d="M 2096.448,166.000C2096.448,174.333,2029.187,186.833,2096.448,191.000C2163.709,195.167,2432.755,186.833,2500.016,191.000C2567.278,195.167,2500.016,207.667,2500.016,216.000" fill="none" stroke="#7A8AA6" stroke-width="2" marker-end="url(#arrow-0)"   stroke-linecap="round" stroke-linejoin="round" /><path d="M 2120.640,166.000C2120.640,174.333,2018.544,186.833,2120.640,191.000C2222.736,195.167,2631.120,186.833,2733.216,191.000C2835.312,195.167,2733.216,207.667,2733.216,216.000" fill="none" stroke="#7A8AA6" stroke-width="2" marker-end="url(#arrow-0)"   stroke-linecap="round" stroke-linejoin="round" /><path d="M 3496.194,166.000C3496.194,174.333,3584.616,186.833,3496.194,191.000C3407.772,195.167,3054.086,186.833,2965.664,191.000C2877.243,195.167,2965.664,207.667,2965.664,216.000" fill="none" stroke="#7A8AA6" stroke-width="2" marker-end="url(#arrow-0)"   stroke-linecap="round" stroke-linejoin="round" /><path d="M 3520.116,166.000C3520.116,174.333,3579.171,186.833,3520.116,191.000C3461.061,195.167,3224.840,186.833,3165.784,191.000C3106.729,195.167,3165.784,207.667,3165.784,216.000" fill="none" stroke="#7A8AA6" stroke-width="2" marker-end="url(#arrow-0)"   stroke-linecap="round" stroke-linejoin="round" /><path d="M 3544.038,166.000C3544.038,174.333,3573.784,186.833,3544.038,191.000C3514.292,195.167,3395.307,186.833,3365.560,191.000C3335.814,195.167,3365.560,207.667,3365.560,216.000" fill="none" stroke="#7A8AA6" stroke-width="2" marker-end="url(#arrow-0)"   stroke-linecap="round" stroke-linejoin="round" /><path d="M 3567.960,166.000C3567.960,174.333,3567.960,186.833,3567.960,191.000C3567.960,195.167,3567.960,186.833,3567.960,191.000C3567.960,195.167,3567.960,207.667,3567.960,216.000" fill="none" stroke="#7A8AA6" stroke-width="2" marker-end="url(#arrow-0)"   stroke-linecap="round" stroke-linejoin="round" /><path d="M 3591.882,166.000C3591.882,174.333,3561.979,186.833,3591.882,191.000C3621.786,195.167,3741.401,186.833,3771.304,191.000C3801.208,195.167,3771.304,207.667,3771.304,216.000" fill="none" stroke="#7A8AA6" stroke-width="2" marker-end="url(#arrow-0)"   stroke-linecap="round" stroke-linejoin="round" /><path d="M 3615.804,166.000C3615.804,174.333,3548.102,186.833,3615.804,191.000C3683.506,195.167,3954.314,186.833,4022.016,191.000C4089.718,195.167,4022.016,207.667,4022.016,216.000" fill="none" stroke="#7A8AA6" stroke-width="2" marker-end="url(#arrow-0)"   stroke-linecap="round" stroke-linejoin="round" /><path d="M 3639.726,166.000C3639.726,174.333,3534.451,186.833,3639.726,191.000C3745.001,195.167,4166.102,186.833,4271.376,191.000C4376.651,195.167,4271.376,207.667,4271.376,216.000" fill="none" stroke="#7A8AA6" stroke-width="2" marker-end="url(#arrow-0)"   stroke-linecap="round" stroke-linejoin="round" /><path d="M 4858.284,166.000C4858.284,174.333,4924.023,186.833,4858.284,191.000C4792.544,195.167,4529.588,186.833,4463.849,191.000C4398.109,195.167,4463.849,207.667,4463.849,216.000" fill="none" stroke="#7A8AA6" stroke-width="2" marker-end="url(#arrow-0)"   stroke-linecap="round" stroke-linejoin="round" /><path d="M 4876.674,166.000C4876.674,174.333,4916.194,186.833,4876.674,191.000C4837.154,195.167,4679.073,186.833,4639.553,191.000C4600.032,195.167,4639.553,207.667,4639.553,216.000" fill="none" stroke="#7A8AA6" stroke-width="2" marker-end="url(#arrow-0)"   stroke-linecap="round" stroke-linejoin="round" /><path d="M 4895.065,166.000C4895.065,174.333,4911.146,186.833,4895.065,191.000C4878.985,195.167,4814.665,186.833,4798.585,191.000C4782.505,195.167,4798.585,207.667,4798.585,216.000" fill="none" stroke="#7A8AA6" stroke-width="2" marker-end="url(#arrow-0)"   stroke-linecap="round" stroke-linejoin="round" /><path d="M 4913.456,166.000C4913.456,174.333,4897.376,186.833,4913.456,191.000C4929.536,195.167,4993.857,186.833,5009.937,191.000C5026.017,195.167,5009.937,207.667,5009.937,216.000" fill="none" stroke="#7A8AA6" stroke-width="2" marker-end="url(#arrow-0)"   stroke-linecap="round" stroke-linejoin="round" /><path d="M 4931.847,166.000C4931.847,174.333,4869.840,186.833,4931.847,191.000C4993.854,195.167,5241.882,186.833,5303.889,191.000C5365.896,195.167,5303.889,207.667,5303.889,216.000" fill="none" stroke="#7A8AA6" stroke-width="2" marker-end="url(#arrow-0)"   stroke-linecap="round" stroke-linejoin="round" /><path d="M 4950.238,166.000C4950.238,174.333,4848.143,186.833,4950.238,191.000C5052.333,195.167,5460.714,186.833,5562.809,191.000C5664.904,195.167,5562.809,207.667,5562.809,216.000" fill="none" stroke="#7A8AA6" stroke-width="2" marker-end="url(#arrow-0)"   stroke-linecap="round" stroke-linejoin="round" /><path d="M 6442.843,166.000C6442.843,174.333,6554.309,186.833,6442.843,191.000C6331.377,195.167,5885.515,186.833,5774.049,191.000C5662.583,195.167,5774.049,207.667,5774.049,216.000" fill="none" stroke="#7A8AA6" stroke-width="2" marker-end="url(#arrow-0)"   stroke-linecap="round" stroke-linejoin="round" /><path d="M 6458.016,166.000C6458.016,174.333,6536.169,186.833,6458.016,191.000C6379.863,195.167,6067.250,186.833,5989.097,191.000C5910.944,195.167,5989.097,207.667,5989.097,216.000" fill="none" stroke="#7A8AA6" stroke-width="2" marker-end="url(#arrow-0)"   stroke-linecap="round" stroke-linejoin="round" /><path d="M 6473.189,166.000C6473.189,174.333,6519.352,186.833,6473.189,191.000C6427.027,195.167,6242.379,186.833,6196.217,191.000C6150.055,195.167,6196.217,207.667,6196.217,216.000" fill="none" stroke="#7A8AA6" stroke-width="2" marker-end="url(#arrow-0)"   stroke-linecap="round" stroke-linejoin="round" /><path d="M 6488.362,166.000C6488.362,174.333,6503.730,186.833,6488.362,191.000C6472.994,195.167,6411.521,186.833,6396.153,191.000C6380.785,195.167,6396.153,207.667,6396.153,216.000" fill="none" stroke="#7A8AA6" stroke-width="2" marker-end="url(#arrow-0)"   stroke-linecap="round" stroke-linejoin="round" /><path d="M 6503.536,166.000C6503.536,174.333,6488.168,186.833,6503.536,191.000C6518.904,195.167,6580.377,186.833,6595.745,191.000C6611.113,195.167,6595.745,207.667,6595.745,216.000" fill="none" stroke="#7A8AA6" stroke-width="2" marker-end="url(#arrow-0)"   stroke-linecap="round" stroke-linejoin="round" /><path d="M 6518.709,166.000C6518.709,174.333,6458.338,186.833,6518.709,191.000C6579.080,195.167,6820.565,186.833,6880.937,191.000C6941.309,195.167,6880.937,207.667,6880.937,216.000" fill="none" stroke="#7A8AA6" stroke-width="2" marker-end="url(#arrow-0)"   stroke-linecap="round" stroke-linejoin="round" /><path d="M 6533.882,166.000C6533.882,174.333,6430.358,186.833,6533.882,191.000C6637.406,195.167,7051.501,186.833,7155.025,191.000C7258.549,195.167,7155.025,207.667,7155.025,216.000" fill="none" stroke="#7A8AA6" stroke-width="2" marker-end="url(#arrow-0)"   stroke-linecap="round" stroke-linejoin="round" /><path d="M 6549.056,166.000C6549.056,174.333,6422.610,186.833,6549.056,191.000C6675.501,195.167,7181.284,186.833,7307.729,191.000C7434.175,195.167,7307.729,207.667,7307.729,216.000" fill="none" stroke="#7A8AA6" stroke-width="2" marker-end="url(#arrow-0)"   stroke-linecap="round" stroke-linejoin="round" /><path d="M 7778.625,166.000C7778.625,174.333,7830.852,186.833,7778.625,191.000C7726.398,195.167,7517.492,186.833,7465.265,191.000C7413.039,195.167,7465.265,207.667,7465.265,216.000" fill="none" stroke="#7A8AA6" stroke-width="2" marker-end="url(#arrow-0)"   stroke-linecap="round" stroke-linejoin="round" /><path d="M 7803.545,166.000C7803.545,174.333,7829.275,186.833,7803.545,191.000C7777.814,195.167,7674.892,186.833,7649.161,191.000C7623.431,195.167,7649.161,207.667,7649.161,216.000" fill="none" stroke="#7A8AA6" stroke-width="2" marker-end="url(#arrow-0)"   stroke-linecap="round" stroke-linejoin="round" /><path d="M 7828.465,166.000C7828.465,174.333,7828.465,186.833,7828.465,191.000C7828.465,195.167,7828.465,186.833,7828.465,191.000C7828.465,195.167,7828.465,207.667,7828.465,216.000" fill="none" stroke="#7A8AA6" stroke-width="2" marker-end="url(#arrow-0)"   stroke-linecap="round" stroke-linejoin="round" /><path d="M 7853.385,166.000C7853.385,174.333,7828.874,186.833,7853.385,191.000C7877.896,195.167,7975.938,186.833,8000.449,191.000C8024.960,195.167,8000.449,207.667,8000.449,216.000" fill="none" stroke="#7A8AA6" stroke-width="2" marker-end="url(#arrow-0)"   stroke-linecap="round" stroke-linejoin="round" /><path d="M 7878.305,166.000C7878.305,174.333,7830.547,186.833,7878.305,191.000C7926.062,195.167,8117.092,186.833,8164.849,191.000C8212.606,195.167,8164.849,207.667,8164.849,216.000" fill="none" stroke="#7A8AA6" stroke-width="2" marker-end="url(#arrow-0)"   stroke-linecap="round" stroke-linejoin="round" /><path d="M 8574.540,166.000C8574.540,174.333,8614.379,186.833,8574.540,191.000C8534.701,195.167,8375.344,186.833,8335.505,191.000C8295.666,195.167,8335.505,207.667,8335.505,216.000" fill="none" stroke="#7A8AA6" stroke-width="2" marker-end="url(#arrow-0)"   stroke-linecap="round" stroke-linejoin="round" /><path d="M 8611.756,166.000C8611.756,174.333,8625.652,186.833,8611.756,191.000C8597.859,195.167,8542.273,186.833,8528.377,191.000C8514.480,195.167,8528.377,207.667,8528.377,216.000" fill="none" stroke="#7A8AA6" stroke-width="2" marker-end="url(#arrow-0)"   stroke-linecap="round" stroke-linejoin="round" /><path d="M 8648.973,166.000C8648.973,174.333,8635.076,186.833,8648.973,191.000C8662.869,195.167,8718.456,186.833,8732.353,191.000C8746.249,195.167,8732.353,207.667,8732.353,216.000" fill="none" stroke="#7A8AA6" stroke-width="2" marker-end="url(#arrow-0)"   stroke-linecap="round" stroke-linejoin="round" /><path d="M 8686.188,166.000C8686.188,174.333,8645.939,186.833,8686.188,191.000C8726.438,195.167,8887.432,186.833,8927.681,191.000C8967.930,195.167,8927.681,207.667,8927.681,216.000" fill="none" stroke="#7A8AA6" stroke-width="2" marker-end="url(#arrow-0)"   stroke-linecap="round" stroke-linejoin="round" /><path d="M 9354.137,166.000C9354.137,174.333,9394.437,186.833,9354.137,191.000C9313.837,195.167,9152.637,186.833,9112.337,191.000C9072.037,195.167,9112.337,207.667,9112.337,216.000" fill="none" stroke="#7A8AA6" stroke-width="2" marker-end="url(#arrow-0)"   stroke-linecap="round" stroke-linejoin="round" /><path d="M 9387.593,166.000C9387.593,174.333,9387.593,186.833,9387.593,191.000C9387.593,195.167,9387.593,186.833,9387.593,191.000C9387.593,195.167,9387.593,207.667,9387.593,216.000" fill="none" stroke="#7A8AA6" stroke-width="2" marker-end="url(#arrow-0)"   stroke-linecap="round" stroke-linejoin="round" /><path d="M 9421.049,166.000C9421.049,174.333,9364.355,186.833,9421.049,191.000C9477.742,195.167,9704.516,186.833,9761.209,191.000C9817.902,195.167,9761.209,207.667,9761.209,216.000" fill="none" stroke="#7A8AA6" stroke-width="2" marker-end="url(#arrow-0)"   stroke-linecap="round" stroke-linejoin="round" /><rect x="9046.19" y="216.00" width="132.29" height="54.00" rx="3" ry="3" fill="#F8FAFF" stroke="#C7D2E5" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/><text x="9112.34" y="246.25" text-anchor="middle" font-family="Inter, Segoe UI, system-ui, -apple-system, sans-serif" font-size="13" fill="#1C2430"><tspan x="9112.34" dy="0.00">authzEval</tspan></text><rect x="9228.48" y="216.00" width="318.22" height="54.00" rx="3" ry="3" fill="#F8FAFF" stroke="#C7D2E5" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/><text x="9387.59" y="246.25" text-anchor="middle" font-family="Inter, Segoe UI, system-ui, -apple-system, sans-serif" font-size="13" fill="#1C2430"><tspan x="9387.59" dy="0.00">metadataAndPermissionsSnapshot</tspan></text><rect x="9596.71" y="216.00" width="329.01" height="54.00" rx="3" ry="3" fill="#F8FAFF" stroke="#C7D2E5" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/><text x="9761.21" y="246.25" text-anchor="middle" font-family="Inter, Segoe UI, system-ui, -apple-system, sans-serif" font-size="13" fill="#1C2430"><tspan x="9761.21" dy="0.00">UnityCatalogValidateArtifactAllowlist</tspan></text><rect x="543.82" y="112.00" width="166.13" height="54.00" rx="3" ry="3" fill="#F8FAFF" stroke="#C7D2E5" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/><text x="626.89" y="142.25" text-anchor="middle" font-family="Inter, Segoe UI, system-ui, -apple-system, sans-serif" font-size="13" fill="#1C2430"><tspan x="626.89" dy="0.00">Authentication</tspan></text><rect x="8.00" y="216.00" width="189.86" height="54.00" rx="3" ry="3" fill="#F8FAFF" stroke="#C7D2E5" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/><text x="102.93" y="246.25" text-anchor="middle" font-family="Inter, Segoe UI, system-ui, -apple-system, sans-serif" font-size="13" fill="#1C2430"><tspan x="102.93" dy="0.00">aadBrowserLogin</tspan></text><rect x="247.86" y="216.00" width="173.79" height="54.00" rx="3" ry="3" fill="#F8FAFF" stroke="#C7D2E5" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/><text x="334.75" y="246.25" text-anchor="middle" font-family="Inter, Segoe UI, system-ui, -apple-system, sans-serif" font-size="13" fill="#1C2430"><tspan x="334.75" dy="0.00">aadTokenLogin</tspan></text><rect x="471.65" y="216.00" width="141.74" height="54.00" rx="3" ry="3" fill="#F8FAFF" stroke="#C7D2E5" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/><text x="542.52" y="246.25" text-anchor="middle" font-family="Inter, Segoe UI, system-ui, -apple-system, sans-serif" font-size="13" fill="#1C2430"><tspan x="542.52" dy="0.00">tokenLogin</tspan></text><rect x="663.39" y="216.00" width="95.73" height="54.00" rx="3" ry="3" fill="#F8FAFF" stroke="#C7D2E5" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/><text x="711.26" y="246.25" text-anchor="middle" font-family="Inter, Segoe UI, system-ui, -apple-system, sans-serif" font-size="13" fill="#1C2430"><tspan x="711.26" dy="0.00">login</tspan></text><rect x="809.12" y="216.00" width="133.52" height="54.00" rx="3" ry="3" fill="#F8FAFF" stroke="#C7D2E5" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/><text x="875.88" y="246.25" text-anchor="middle" font-family="Inter, Segoe UI, system-ui, -apple-system, sans-serif" font-size="13" fill="#1C2430"><tspan x="875.88" dy="0.00">userLogin</tspan></text><rect x="992.64" y="216.00" width="228.21" height="54.00" rx="3" ry="3" fill="#F8FAFF" stroke="#C7D2E5" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/><text x="1106.74" y="246.25" text-anchor="middle" font-family="Inter, Segoe UI, system-ui, -apple-system, sans-serif" font-size="13" fill="#1C2430"><tspan x="1106.74" dy="0.00">dbfsTokenOAuthAuthz</tspan></text><rect x="9308.68" y="112.00" width="157.82" height="54.00" rx="3" ry="3" fill="#F8FAFF" stroke="#C7D2E5" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/><text x="9387.59" y="142.25" text-anchor="middle" font-family="Inter, Segoe UI, system-ui, -apple-system, sans-serif" font-size="13" fill="#1C2430"><tspan x="9387.59" dy="0.00">Authorization</tspan></text><rect x="2885.86" y="216.00" width="159.62" height="54.00" rx="3" ry="3" fill="#F8FAFF" stroke="#C7D2E5" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/><text x="2965.66" y="246.25" text-anchor="middle" font-family="Inter, Segoe UI, system-ui, -apple-system, sans-serif" font-size="13" fill="#1C2430"><tspan x="2965.66" dy="0.00">createCluster</tspan></text><rect x="3095.47" y="216.00" width="140.62" height="54.00" rx="3" ry="3" fill="#F8FAFF" stroke="#C7D2E5" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/><text x="3165.78" y="246.25" text-anchor="middle" font-family="Inter, Segoe UI, system-ui, -apple-system, sans-serif" font-size="13" fill="#1C2430"><tspan x="3165.78" dy="0.00">editCluster</tspan></text><rect x="3286.10" y="216.00" width="158.93" height="54.00" rx="3" ry="3" fill="#F8FAFF" stroke="#C7D2E5" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/><text x="3365.56" y="246.25" text-anchor="middle" font-family="Inter, Segoe UI, system-ui, -apple-system, sans-serif" font-size="13" fill="#1C2430"><tspan x="3365.56" dy="0.00">deleteCluster</tspan></text><rect x="3495.02" y="216.00" width="145.87" height="54.00" rx="3" ry="3" fill="#F8FAFF" stroke="#C7D2E5" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/><text x="3567.96" y="246.25" text-anchor="middle" font-family="Inter, Segoe UI, system-ui, -apple-system, sans-serif" font-size="13" fill="#1C2430"><tspan x="3567.96" dy="0.00">startCluster</tspan></text><rect x="3690.90" y="216.00" width="160.82" height="54.00" rx="3" ry="3" fill="#F8FAFF" stroke="#C7D2E5" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/><text x="3771.30" y="246.25" text-anchor="middle" font-family="Inter, Segoe UI, system-ui, -apple-system, sans-serif" font-size="13" fill="#1C2430"><tspan x="3771.30" dy="0.00">restartCluster</tspan></text><rect x="3901.71" y="216.00" width="240.61" height="54.00" rx="3" ry="3" fill="#F8FAFF" stroke="#C7D2E5" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/><text x="4022.02" y="246.25" text-anchor="middle" font-family="Inter, Segoe UI, system-ui, -apple-system, sans-serif" font-size="13" fill="#1C2430"><tspan x="4022.02" dy="0.00">permanentDeleteCluster</tspan></text><rect x="4192.32" y="216.00" width="158.11" height="54.00" rx="3" ry="3" fill="#F8FAFF" stroke="#C7D2E5" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/><text x="4271.38" y="246.25" text-anchor="middle" font-family="Inter, Segoe UI, system-ui, -apple-system, sans-serif" font-size="13" fill="#1C2430"><tspan x="4271.38" dy="0.00">resizeCluster</tspan></text><rect x="3460.27" y="112.00" width="215.38" height="54.00" rx="3" ry="3" fill="#F8FAFF" stroke="#C7D2E5" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/><text x="3567.96" y="142.25" text-anchor="middle" font-family="Inter, Segoe UI, system-ui, -apple-system, sans-serif" font-size="13" fill="#1C2430"><tspan x="3567.96" dy="0.00">Cluster Management</tspan></text><rect x="4400.43" y="216.00" width="126.83" height="54.00" rx="3" ry="3" fill="#F8FAFF" stroke="#C7D2E5" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/><text x="4463.85" y="246.25" text-anchor="middle" font-family="Inter, Segoe UI, system-ui, -apple-system, sans-serif" font-size="13" fill="#1C2430"><tspan x="4463.85" dy="0.00">sqlQuery</tspan></text><rect x="4577.26" y="216.00" width="124.58" height="54.00" rx="3" ry="3" fill="#F8FAFF" stroke="#C7D2E5" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/><text x="4639.55" y="246.25" text-anchor="middle" font-family="Inter, Segoe UI, system-ui, -apple-system, sans-serif" font-size="13" fill="#1C2430"><tspan x="4639.55" dy="0.00">getTable</tspan></text><rect x="4751.84" y="216.00" width="93.49" height="54.00" rx="3" ry="3" fill="#F8FAFF" stroke="#C7D2E5" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/><text x="4798.58" y="246.25" text-anchor="middle" font-family="Inter, Segoe UI, system-ui, -apple-system, sans-serif" font-size="13" fill="#1C2430"><tspan x="4798.58" dy="0.00">read</tspan></text><rect x="4895.33" y="216.00" width="229.22" height="54.00" rx="3" ry="3" fill="#F8FAFF" stroke="#C7D2E5" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/><text x="5009.94" y="246.25" text-anchor="middle" font-family="Inter, Segoe UI, system-ui, -apple-system, sans-serif" font-size="13" fill="#1C2430"><tspan x="5009.94" dy="0.00">downloadLargeResults</tspan></text><rect x="5174.54" y="216.00" width="258.69" height="54.00" rx="3" ry="3" fill="#F8FAFF" stroke="#C7D2E5" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/><text x="5303.89" y="246.25" text-anchor="middle" font-family="Inter, Segoe UI, system-ui, -apple-system, sans-serif" font-size="13" fill="#1C2430"><tspan x="5303.89" dy="0.00">downloadNotebookResults</tspan></text><rect x="5483.23" y="216.00" width="159.15" height="54.00" rx="3" ry="3" fill="#F8FAFF" stroke="#C7D2E5" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/><text x="5562.81" y="246.25" text-anchor="middle" font-family="Inter, Segoe UI, system-ui, -apple-system, sans-serif" font-size="13" fill="#1C2430"><tspan x="5562.81" dy="0.00">sparkSession</tspan></text><rect x="4827.89" y="112.00" width="152.74" height="54.00" rx="3" ry="3" fill="#F8FAFF" stroke="#C7D2E5" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/><text x="4904.26" y="142.25" text-anchor="middle" font-family="Inter, Segoe UI, system-ui, -apple-system, sans-serif" font-size="13" fill="#1C2430"><tspan x="4904.26" dy="0.00">Data Access</tspan></text><rect x="7398.15" y="216.00" width="134.24" height="54.00" rx="3" ry="3" fill="#F8FAFF" stroke="#C7D2E5" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/><text x="7465.27" y="246.25" text-anchor="middle" font-family="Inter, Segoe UI, system-ui, -apple-system, sans-serif" font-size="13" fill="#1C2430"><tspan x="7465.27" dy="0.00">createJob</tspan></text><rect x="7582.39" y="216.00" width="133.55" height="54.00" rx="3" ry="3" fill="#F8FAFF" stroke="#C7D2E5" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/><text x="7649.16" y="246.25" text-anchor="middle" font-family="Inter, Segoe UI, system-ui, -apple-system, sans-serif" font-size="13" fill="#1C2430"><tspan x="7649.16" dy="0.00">deleteJob</tspan></text><rect x="7765.94" y="216.00" width="125.06" height="54.00" rx="3" ry="3" fill="#F8FAFF" stroke="#C7D2E5" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/><text x="7828.46" y="246.25" text-anchor="middle" font-family="Inter, Segoe UI, system-ui, -apple-system, sans-serif" font-size="13" fill="#1C2430"><tspan x="7828.46" dy="0.00">resetJob</tspan></text><rect x="7940.99" y="216.00" width="118.91" height="54.00" rx="3" ry="3" fill="#F8FAFF" stroke="#C7D2E5" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/><text x="8000.45" y="246.25" text-anchor="middle" font-family="Inter, Segoe UI, system-ui, -apple-system, sans-serif" font-size="13" fill="#1C2430"><tspan x="8000.45" dy="0.00">runNow</tspan></text><rect x="8109.91" y="216.00" width="109.89" height="54.00" rx="3" ry="3" fill="#F8FAFF" stroke="#C7D2E5" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/><text x="8164.85" y="246.25" text-anchor="middle" font-family="Inter, Segoe UI, system-ui, -apple-system, sans-serif" font-size="13" fill="#1C2430"><tspan x="8164.85" dy="0.00">submit</tspan></text><rect x="7741.71" y="112.00" width="173.52" height="54.00" rx="3" ry="3" fill="#F8FAFF" stroke="#C7D2E5" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/><text x="7828.46" y="142.25" text-anchor="middle" font-family="Inter, Segoe UI, system-ui, -apple-system, sans-serif" font-size="13" fill="#1C2430"><tspan x="7828.46" dy="0.00">Job Operations</tspan></text><rect x="1270.85" y="216.00" width="178.26" height="54.00" rx="3" ry="3" fill="#F8FAFF" stroke="#C7D2E5" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/><text x="1359.98" y="246.25" text-anchor="middle" font-family="Inter, Segoe UI, system-ui, -apple-system, sans-serif" font-size="13" fill="#1C2430"><tspan x="1359.98" dy="0.00">createNotebook</tspan></text><rect x="1499.10" y="216.00" width="182.66" height="54.00" rx="3" ry="3" fill="#F8FAFF" stroke="#C7D2E5" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/><text x="1590.43" y="246.25" text-anchor="middle" font-family="Inter, Segoe UI, system-ui, -apple-system, sans-serif" font-size="13" fill="#1C2430"><tspan x="1590.43" dy="0.00">modifyNotebook</tspan></text><rect x="1731.76" y="216.00" width="177.57" height="54.00" rx="3" ry="3" fill="#F8FAFF" stroke="#C7D2E5" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/><text x="1820.54" y="246.25" text-anchor="middle" font-family="Inter, Segoe UI, system-ui, -apple-system, sans-serif" font-size="13" fill="#1C2430"><tspan x="1820.54" dy="0.00">deleteNotebook</tspan></text><rect x="1959.33" y="216.00" width="177.47" height="54.00" rx="3" ry="3" fill="#F8FAFF" stroke="#C7D2E5" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/><text x="2048.06" y="246.25" text-anchor="middle" font-family="Inter, Segoe UI, system-ui, -apple-system, sans-serif" font-size="13" fill="#1C2430"><tspan x="2048.06" dy="0.00">attachNotebook</tspan></text><rect x="2186.80" y="216.00" width="182.66" height="54.00" rx="3" ry="3" fill="#F8FAFF" stroke="#C7D2E5" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/><text x="2278.13" y="246.25" text-anchor="middle" font-family="Inter, Segoe UI, system-ui, -apple-system, sans-serif" font-size="13" fill="#1C2430"><tspan x="2278.13" dy="0.00">detachNotebook</tspan></text><rect x="2419.46" y="216.00" width="161.12" height="54.00" rx="3" ry="3" fill="#F8FAFF" stroke="#C7D2E5" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/><text x="2500.02" y="246.25" text-anchor="middle" font-family="Inter, Segoe UI, system-ui, -apple-system, sans-serif" font-size="13" fill="#1C2430"><tspan x="2500.02" dy="0.00">runCommand</tspan></text><rect x="2630.58" y="216.00" width="205.28" height="54.00" rx="3" ry="3" fill="#F8FAFF" stroke="#C7D2E5" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/><text x="2733.22" y="246.25" text-anchor="middle" font-family="Inter, Segoe UI, system-ui, -apple-system, sans-serif" font-size="13" fill="#1C2430"><tspan x="2733.22" dy="0.00">executedCommand</tspan></text><rect x="1939.30" y="112.00" width="217.54" height="54.00" rx="3" ry="3" fill="#F8FAFF" stroke="#C7D2E5" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/><text x="2048.06" y="142.25" text-anchor="middle" font-family="Inter, Segoe UI, system-ui, -apple-system, sans-serif" font-size="13" fill="#1C2430"><tspan x="2048.06" dy="0.00">Notebook Operations</tspan></text><rect x="5620.65" y="8.00" width="153.02" height="54.00" rx="3" ry="3" fill="#F8FAFF" stroke="#C7D2E5" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/><text x="5697.17" y="38.25" text-anchor="middle" font-family="Inter, Segoe UI, system-ui, -apple-system, sans-serif" font-size="13" fill="#1C2430"><tspan x="5697.17" dy="0.00">Audit Events</tspan></text><rect x="8269.79" y="216.00" width="131.42" height="54.00" rx="3" ry="3" fill="#F8FAFF" stroke="#C7D2E5" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/><text x="8335.50" y="246.25" text-anchor="middle" font-family="Inter, Segoe UI, system-ui, -apple-system, sans-serif" font-size="13" fill="#1C2430"><tspan x="8335.50" dy="0.00">getSecret</tspan></text><rect x="8451.22" y="216.00" width="154.32" height="54.00" rx="3" ry="3" fill="#F8FAFF" stroke="#C7D2E5" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/><text x="8528.38" y="246.25" text-anchor="middle" font-family="Inter, Segoe UI, system-ui, -apple-system, sans-serif" font-size="13" fill="#1C2430"><tspan x="8528.38" dy="0.00">createSecret</tspan></text><rect x="8655.54" y="216.00" width="153.63" height="54.00" rx="3" ry="3" fill="#F8FAFF" stroke="#C7D2E5" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/><text x="8732.35" y="246.25" text-anchor="middle" font-family="Inter, Segoe UI, system-ui, -apple-system, sans-serif" font-size="13" fill="#1C2430"><tspan x="8732.35" dy="0.00">deleteSecret</tspan></text><rect x="8859.17" y="216.00" width="137.02" height="54.00" rx="3" ry="3" fill="#F8FAFF" stroke="#C7D2E5" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/><text x="8927.68" y="246.25" text-anchor="middle" font-family="Inter, Segoe UI, system-ui, -apple-system, sans-serif" font-size="13" fill="#1C2430"><tspan x="8927.68" dy="0.00">listSecrets</tspan></text><rect x="8525.32" y="112.00" width="210.08" height="54.00" rx="3" ry="3" fill="#F8FAFF" stroke="#C7D2E5" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/><text x="8630.36" y="142.25" text-anchor="middle" font-family="Inter, Segoe UI, system-ui, -apple-system, sans-serif" font-size="13" fill="#1C2430"><tspan x="8630.36" dy="0.00">Secret Management</tspan></text><rect x="5692.38" y="216.00" width="163.33" height="54.00" rx="3" ry="3" fill="#F8FAFF" stroke="#C7D2E5" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/><text x="5774.05" y="246.25" text-anchor="middle" font-family="Inter, Segoe UI, system-ui, -apple-system, sans-serif" font-size="13" fill="#1C2430"><tspan x="5774.05" dy="0.00">createCatalog</tspan></text><rect x="5905.71" y="216.00" width="166.77" height="54.00" rx="3" ry="3" fill="#F8FAFF" stroke="#C7D2E5" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/><text x="5989.10" y="246.25" text-anchor="middle" font-family="Inter, Segoe UI, system-ui, -apple-system, sans-serif" font-size="13" fill="#1C2430"><tspan x="5989.10" dy="0.00">createSchema</tspan></text><rect x="6122.48" y="216.00" width="147.47" height="54.00" rx="3" ry="3" fill="#F8FAFF" stroke="#C7D2E5" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/><text x="6196.22" y="246.25" text-anchor="middle" font-family="Inter, Segoe UI, system-ui, -apple-system, sans-serif" font-size="13" fill="#1C2430"><tspan x="6196.22" dy="0.00">createTable</tspan></text><rect x="6319.95" y="216.00" width="152.40" height="54.00" rx="3" ry="3" fill="#F8FAFF" stroke="#C7D2E5" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/><text x="6396.15" y="246.25" text-anchor="middle" font-family="Inter, Segoe UI, system-ui, -apple-system, sans-serif" font-size="13" fill="#1C2430"><tspan x="6396.15" dy="0.00">updateTable</tspan></text><rect x="6522.35" y="216.00" width="146.78" height="54.00" rx="3" ry="3" fill="#F8FAFF" stroke="#C7D2E5" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/><text x="6595.75" y="246.25" text-anchor="middle" font-family="Inter, Segoe UI, system-ui, -apple-system, sans-serif" font-size="13" fill="#1C2430"><tspan x="6595.75" dy="0.00">deleteTable</tspan></text><rect x="6719.14" y="216.00" width="323.60" height="54.00" rx="3" ry="3" fill="#F8FAFF" stroke="#C7D2E5" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/><text x="6880.94" y="246.25" text-anchor="middle" font-family="Inter, Segoe UI, system-ui, -apple-system, sans-serif" font-size="13" fill="#1C2430"><tspan x="6880.94" dy="0.00">generateTemporaryTableCredential</tspan></text><rect x="7092.74" y="216.00" width="124.58" height="54.00" rx="3" ry="3" fill="#F8FAFF" stroke="#C7D2E5" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/><text x="7155.03" y="246.25" text-anchor="middle" font-family="Inter, Segoe UI, system-ui, -apple-system, sans-serif" font-size="13" fill="#1C2430"><tspan x="7155.03" dy="0.00">getTable</tspan></text><rect x="7267.31" y="216.00" width="80.83" height="54.00" rx="3" ry="3" fill="#F8FAFF" stroke="#C7D2E5" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/><text x="7307.73" y="246.25" text-anchor="middle" font-family="Inter, Segoe UI, system-ui, -apple-system, sans-serif" font-size="13" fill="#1C2430"><tspan x="7307.73" dy="0.00">list</tspan></text><rect x="6415.67" y="112.00" width="160.56" height="54.00" rx="3" ry="3" fill="#F8FAFF" stroke="#C7D2E5" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/><text x="6495.95" y="142.25" text-anchor="middle" font-family="Inter, Segoe UI, system-ui, -apple-system, sans-serif" font-size="13" fill="#1C2430"><tspan x="6495.95" dy="0.00">Unity Catalog</tspan></text></svg></div>
+			</td>
+			<td class="render">
+				<div class="render-container"><pre class="mermaid">flowchart TD
+    Root[Audit Events] --> Auth[Authentication]
+    Root --> Notebooks[Notebook Operations]
+    Root --> Clusters[Cluster Management]
+    Root --> Data[Data Access]
+    Root --> Unity[Unity Catalog]
+    Root --> Jobs[Job Operations]
+    Root --> Secrets[Secret Management]
+    Root --> Authz[Authorization]
+    
+    Auth --> Auth1[aadBrowserLogin]
+    Auth --> Auth2[aadTokenLogin]
+    Auth --> Auth3[tokenLogin]
+    Auth --> Auth4[login]
+    Auth --> Auth5[userLogin]
+    Auth --> Auth6[dbfsTokenOAuthAuthz]
+    
+    Notebooks --> NB1[createNotebook]
+    Notebooks --> NB2[modifyNotebook]
+    Notebooks --> NB3[deleteNotebook]
+    Notebooks --> NB4[attachNotebook]
+    Notebooks --> NB5[detachNotebook]
+    Notebooks --> NB6[runCommand]
+    Notebooks --> NB7[executedCommand]
+    
+    Clusters --> CL1[createCluster]
+    Clusters --> CL2[editCluster]
+    Clusters --> CL3[deleteCluster]
+    Clusters --> CL4[startCluster]
+    Clusters --> CL5[restartCluster]
+    Clusters --> CL6[permanentDeleteCluster]
+    Clusters --> CL7[resizeCluster]
+    
+    Data --> D1[sqlQuery]
+    Data --> D2[getTable]
+    Data --> D3[read]
+    Data --> D4[downloadLargeResults]
+    Data --> D5[downloadNotebookResults]
+    Data --> D6[sparkSession]
+    
+    Unity --> UC1[createCatalog]
+    Unity --> UC2[createSchema]
+    Unity --> UC3[createTable]
+    Unity --> UC4[updateTable]
+    Unity --> UC5[deleteTable]
+    Unity --> UC6[generateTemporaryTableCredential]
+    Unity --> UC7[getTable]
+    Unity --> UC8[list]
+    
+    Jobs --> J1[createJob]
+    Jobs --> J2[deleteJob]
+    Jobs --> J3[resetJob]
+    Jobs --> J4[runNow]
+    Jobs --> J5[submit]
+    
+    Secrets --> S1[getSecret]
+    Secrets --> S2[createSecret]
+    Secrets --> S3[deleteSecret]
+    Secrets --> S4[listSecrets]
+    
+    Authz --> AZ1[authzEval]
+    Authz --> AZ2[metadataAndPermissionsSnapshot]
+    Authz --> AZ3[UnityCatalogValidateArtifactAllowlist]</pre></div>
+			</td>
+		</tr>
+		<tr id="sample_02">
+			<td class="name">
+				<strong>sample_02</strong> ❌
+				<details>
+					<summary>Source</summary>
+					<pre class="source">flowchart TB
+    A[User/Application Request] --&gt; B{Authorization Check}
+    B --&gt;|authzEval| C[Permission Verified]
+    C --&gt; D[Metadata Operations]
+    D --&gt; E[Get Table Metadata]
+    E --&gt; F[Generate Access Credentials]
+    F --&gt; G[Read/Write Data]
+    
+    D --&gt; H[Metadata Snapshots]
+    D --&gt; I[Tag Management]
+    
+    style B fill:#e1f5ff
+    style F fill:#fff4e1
+    style H fill:#f0f0f0</pre>
+				</details>
+			</td>
+			<td class="render">
+				<div class="render-container"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 60">
+						<rect width="300" height="60" fill="#fee"/>
+						<text x="10" y="35" fill="#c00" font-family="sans-serif" font-size="12">Error: Renderer panicked (unsupported diagram s...</text>
+					</svg></div>
+			</td>
+			<td class="render">
+				<div class="render-container"><pre class="mermaid">flowchart TB
+    A[User/Application Request] --> B{Authorization Check}
+    B -->|authzEval| C[Permission Verified]
+    C --> D[Metadata Operations]
+    D --> E[Get Table Metadata]
+    E --> F[Generate Access Credentials]
+    F --> G[Read/Write Data]
+    
+    D --> H[Metadata Snapshots]
+    D --> I[Tag Management]
+    
+    style B fill:#e1f5ff
+    style F fill:#fff4e1
+    style H fill:#f0f0f0</pre></div>
+			</td>
+		</tr>
+		<tr id="sample_03">
+			<td class="name">
+				<strong>sample_03</strong> ✅
+				<details>
+					<summary>Source</summary>
+					<pre class="source">sequenceDiagram
+    participant User
+    participant UC as Unity Catalog
+    participant Meta as Metastore
+    participant Storage as Data Storage
+    
+    User-&gt;&gt;UC: Request Table Access
+    UC-&gt;&gt;UC: authzEval (check permissions)
+    UC-&gt;&gt;Meta: getTable (fetch metadata)
+    Meta--&gt;&gt;UC: Table details
+    UC-&gt;&gt;UC: generateTemporaryTableCredential
+    UC--&gt;&gt;User: Access token
+    User-&gt;&gt;Storage: Read/Write with token
+    UC-&gt;&gt;UC: metadataAndPermissionsSnapshot (audit)</pre>
+				</details>
+			</td>
+			<td class="render">
+				<div class="render-container"><svg xmlns="http://www.w3.org/2000/svg" width="1440.3501" height="498.74997" viewBox="0 0 1440.3501 498.74997"><rect x="0" y="0" width="1440.3501" height="498.74997" fill="#FFFFFF"/><defs><marker id="arrow-0" viewBox="0 0 10 10" refX="5" refY="5" markerUnits="userSpaceOnUse" markerWidth="8" markerHeight="8" orient="auto"><path d="M 0 0 L 10 5 L 0 10 z" fill="#7A8AA6"/></marker><marker id="arrow-start-0" viewBox="0 0 10 10" refX="4.5" refY="5" markerUnits="userSpaceOnUse" markerWidth="8" markerHeight="8" orient="auto"><path d="M 0 5 L 10 10 L 10 0 z" fill="#7A8AA6"/></marker><marker id="arrow-seq-0" viewBox="-1 0 12 10" refX="7.9" refY="5" markerUnits="userSpaceOnUse" markerWidth="12" markerHeight="12" orient="auto-start-reverse"><path d="M -1 0 L 10 5 L 0 10 z" fill="#7A8AA6" stroke="#7A8AA6"/></marker><marker id="arrow-start-seq-0" viewBox="-1 0 12 10" refX="2.1" refY="5" markerUnits="userSpaceOnUse" markerWidth="12" markerHeight="12" orient="auto"><path d="M 11 0 L 0 5 L 11 10 z" fill="#7A8AA6" stroke="#7A8AA6"/></marker></defs><line x1="75.00" y1="65.00" x2="75.00" y2="373.75" stroke="#7A8AA6" stroke-width="0.5"/><line x1="275.05" y1="65.00" x2="275.05" y2="373.75" stroke="#7A8AA6" stroke-width="0.5"/><line x1="475.10" y1="65.00" x2="475.10" y2="373.75" stroke="#7A8AA6" stroke-width="0.5"/><line x1="675.15" y1="65.00" x2="675.15" y2="373.75" stroke="#7A8AA6" stroke-width="0.5"/><line x1="875.20" y1="65.00" x2="875.20" y2="373.75" stroke="#7A8AA6" stroke-width="0.5"/><line x1="1075.25" y1="65.00" x2="1075.25" y2="373.75" stroke="#7A8AA6" stroke-width="0.5"/><line x1="1275.30" y1="65.00" x2="1275.30" y2="373.75" stroke="#7A8AA6" stroke-width="0.5"/><path d="M 75.00 102.70 L 875.20 102.70" fill="none" stroke="#7A8AA6" stroke-width="2" marker-end="url(#arrow-seq-0)"   /><text x="475.10" y="77.35" text-anchor="middle" font-family="Inter, Segoe UI, system-ui, -apple-system, sans-serif" font-size="13" fill="#1C2430">Request Table Access</text><path d="M 875.200,139.100C885.200,139.100,900.200,134.100,905.200,139.100C910.200,144.100,910.200,164.100,905.200,169.100C900.200,174.100,885.200,169.100,875.200,169.100" fill="none" stroke="#7A8AA6" stroke-width="2" marker-end="url(#arrow-seq-0)"   /><text x="875.20" y="113.75" text-anchor="middle" font-family="Inter, Segoe UI, system-ui, -apple-system, sans-serif" font-size="13" fill="#1C2430">authzEval (check
+permissions)</text><path d="M 875.20 175.50 L 1075.25 175.50" fill="none" stroke="#7A8AA6" stroke-width="2" marker-end="url(#arrow-seq-0)"   /><text x="975.22" y="150.15" text-anchor="middle" font-family="Inter, Segoe UI, system-ui, -apple-system, sans-serif" font-size="13" fill="#1C2430">getTable (fetch
+metadata)</text><path d="M 1075.25 211.90 L 875.20 211.90" fill="none" stroke="#7A8AA6" stroke-width="2" marker-end="url(#arrow-seq-0)"  stroke-dasharray="3 3" /><text x="975.22" y="186.55" text-anchor="middle" font-family="Inter, Segoe UI, system-ui, -apple-system, sans-serif" font-size="13" fill="#1C2430">Table details</text><path d="M 875.200,248.300C885.200,248.300,900.200,243.300,905.200,248.300C910.200,253.300,910.200,273.300,905.200,278.300C900.200,283.300,885.200,278.300,875.200,278.300" fill="none" stroke="#7A8AA6" stroke-width="2" marker-end="url(#arrow-seq-0)"   /><text x="875.20" y="222.95" text-anchor="middle" font-family="Inter, Segoe UI, system-ui, -apple-system, sans-serif" font-size="13" fill="#1C2430">generateTemporaryTableCredential</text><path d="M 875.20 284.70 L 75.00 284.70" fill="none" stroke="#7A8AA6" stroke-width="2" marker-end="url(#arrow-seq-0)"  stroke-dasharray="3 3" /><text x="475.10" y="259.35" text-anchor="middle" font-family="Inter, Segoe UI, system-ui, -apple-system, sans-serif" font-size="13" fill="#1C2430">Access token</text><path d="M 75.00 321.10 L 1275.30 321.10" fill="none" stroke="#7A8AA6" stroke-width="2" marker-end="url(#arrow-seq-0)"   /><text x="675.15" y="295.75" text-anchor="middle" font-family="Inter, Segoe UI, system-ui, -apple-system, sans-serif" font-size="13" fill="#1C2430">Read/Write with token</text><path d="M 875.200,357.500C885.200,357.500,900.200,352.500,905.200,357.500C910.200,362.500,910.200,382.500,905.200,387.500C900.200,392.500,885.200,387.500,875.200,387.500" fill="none" stroke="#7A8AA6" stroke-width="2" marker-end="url(#arrow-seq-0)"   /><text x="875.20" y="332.15" text-anchor="middle" font-family="Inter, Segoe UI, system-ui, -apple-system, sans-serif" font-size="13" fill="#1C2430">metadataAndPermissionsSnapshot
+(audit)</text><rect x="600.15" y="0.00" width="150.00" height="65.00" rx="3" ry="3" fill="#F8FAFF" stroke="#C7D2E5" stroke-width="1.0"/><text x="675.15" y="35.75" text-anchor="middle" font-family="Inter, Segoe UI, system-ui, -apple-system, sans-serif" font-size="13" fill="#1C2430"><tspan x="675.15" dy="0.00">Storage</tspan></text><rect x="1000.25" y="0.00" width="150.00" height="65.00" rx="3" ry="3" fill="#F8FAFF" stroke="#C7D2E5" stroke-width="1.0"/><text x="1075.25" y="35.75" text-anchor="middle" font-family="Inter, Segoe UI, system-ui, -apple-system, sans-serif" font-size="13" fill="#1C2430"><tspan x="1075.25" dy="0.00">Meta</tspan></text><rect x="400.10" y="0.00" width="150.00" height="65.00" rx="3" ry="3" fill="#F8FAFF" stroke="#C7D2E5" stroke-width="1.0"/><text x="475.10" y="35.75" text-anchor="middle" font-family="Inter, Segoe UI, system-ui, -apple-system, sans-serif" font-size="13" fill="#1C2430"><tspan x="475.10" dy="0.00">Meta</tspan></text><rect x="1200.30" y="0.00" width="150.00" height="65.00" rx="3" ry="3" fill="#F8FAFF" stroke="#C7D2E5" stroke-width="1.0"/><text x="1275.30" y="35.75" text-anchor="middle" font-family="Inter, Segoe UI, system-ui, -apple-system, sans-serif" font-size="13" fill="#1C2430"><tspan x="1275.30" dy="0.00">Storage</tspan></text><rect x="800.20" y="0.00" width="150.00" height="65.00" rx="3" ry="3" fill="#F8FAFF" stroke="#C7D2E5" stroke-width="1.0"/><text x="875.20" y="35.75" text-anchor="middle" font-family="Inter, Segoe UI, system-ui, -apple-system, sans-serif" font-size="13" fill="#1C2430"><tspan x="875.20" dy="0.00">UC</tspan></text><rect x="200.05" y="0.00" width="150.00" height="65.00" rx="3" ry="3" fill="#F8FAFF" stroke="#C7D2E5" stroke-width="1.0"/><text x="275.05" y="35.75" text-anchor="middle" font-family="Inter, Segoe UI, system-ui, -apple-system, sans-serif" font-size="13" fill="#1C2430"><tspan x="275.05" dy="0.00">UC</tspan></text><rect x="0.00" y="0.00" width="150.00" height="65.00" rx="3" ry="3" fill="#F8FAFF" stroke="#C7D2E5" stroke-width="1.0"/><text x="75.00" y="35.75" text-anchor="middle" font-family="Inter, Segoe UI, system-ui, -apple-system, sans-serif" font-size="13" fill="#1C2430"><tspan x="75.00" dy="0.00">User</tspan></text><rect x="0.00" y="373.75" width="150.00" height="65.00" rx="3" ry="3" fill="#F8FAFF" stroke="#C7D2E5" stroke-width="1.0"/><text x="75.00" y="409.50" text-anchor="middle" font-family="Inter, Segoe UI, system-ui, -apple-system, sans-serif" font-size="13" fill="#1C2430"><tspan x="75.00" dy="0.00">User</tspan></text><rect x="200.05" y="373.75" width="150.00" height="65.00" rx="3" ry="3" fill="#F8FAFF" stroke="#C7D2E5" stroke-width="1.0"/><text x="275.05" y="409.50" text-anchor="middle" font-family="Inter, Segoe UI, system-ui, -apple-system, sans-serif" font-size="13" fill="#1C2430"><tspan x="275.05" dy="0.00">UC</tspan></text><rect x="400.10" y="373.75" width="150.00" height="65.00" rx="3" ry="3" fill="#F8FAFF" stroke="#C7D2E5" stroke-width="1.0"/><text x="475.10" y="409.50" text-anchor="middle" font-family="Inter, Segoe UI, system-ui, -apple-system, sans-serif" font-size="13" fill="#1C2430"><tspan x="475.10" dy="0.00">Meta</tspan></text><rect x="600.15" y="373.75" width="150.00" height="65.00" rx="3" ry="3" fill="#F8FAFF" stroke="#C7D2E5" stroke-width="1.0"/><text x="675.15" y="409.50" text-anchor="middle" font-family="Inter, Segoe UI, system-ui, -apple-system, sans-serif" font-size="13" fill="#1C2430"><tspan x="675.15" dy="0.00">Storage</tspan></text><rect x="800.20" y="373.75" width="150.00" height="65.00" rx="3" ry="3" fill="#F8FAFF" stroke="#C7D2E5" stroke-width="1.0"/><text x="875.20" y="409.50" text-anchor="middle" font-family="Inter, Segoe UI, system-ui, -apple-system, sans-serif" font-size="13" fill="#1C2430"><tspan x="875.20" dy="0.00">UC</tspan></text><rect x="1000.25" y="373.75" width="150.00" height="65.00" rx="3" ry="3" fill="#F8FAFF" stroke="#C7D2E5" stroke-width="1.0"/><text x="1075.25" y="409.50" text-anchor="middle" font-family="Inter, Segoe UI, system-ui, -apple-system, sans-serif" font-size="13" fill="#1C2430"><tspan x="1075.25" dy="0.00">Meta</tspan></text><rect x="1200.30" y="373.75" width="150.00" height="65.00" rx="3" ry="3" fill="#F8FAFF" stroke="#C7D2E5" stroke-width="1.0"/><text x="1275.30" y="409.50" text-anchor="middle" font-family="Inter, Segoe UI, system-ui, -apple-system, sans-serif" font-size="13" fill="#1C2430"><tspan x="1275.30" dy="0.00">Storage</tspan></text></svg></div>
+			</td>
+			<td class="render">
+				<div class="render-container"><pre class="mermaid">sequenceDiagram
+    participant User
+    participant UC as Unity Catalog
+    participant Meta as Metastore
+    participant Storage as Data Storage
+    
+    User->>UC: Request Table Access
+    UC->>UC: authzEval (check permissions)
+    UC->>Meta: getTable (fetch metadata)
+    Meta-->>UC: Table details
+    UC->>UC: generateTemporaryTableCredential
+    UC-->>User: Access token
+    User->>Storage: Read/Write with token
+    UC->>UC: metadataAndPermissionsSnapshot (audit)</pre></div>
+			</td>
+		</tr>
+		<tr id="sample_04">
+			<td class="name">
+				<strong>sample_04</strong> ✅
+				<details>
+					<summary>Source</summary>
+					<pre class="source">gantt
+    title Recent Unity Catalog Errors
+    dateFormat  YYYY-MM-DD
+    section 404 Errors
+    getTable (rule_eval_audit_log)    :2025-12-18, 1d
+    listSchemas (catalog: isod)       :2025-12-18, 1d
+    section 400 Errors
+    createTable (rule_gxp_flg_logic_rc) :2025-12-19, 2025-12-22</pre>
+				</details>
+			</td>
+			<td class="render">
+				<div class="render-container"><svg xmlns="http://www.w3.org/2000/svg" width="589" height="269" viewBox="0 0 589 269"><rect x="0" y="0" width="589" height="269" fill="#FFFFFF"/><defs><marker id="arrow-0" viewBox="0 0 10 10" refX="5" refY="5" markerUnits="userSpaceOnUse" markerWidth="8" markerHeight="8" orient="auto"><path d="M 0 0 L 10 5 L 0 10 z" fill="#7A8AA6"/></marker><marker id="arrow-start-0" viewBox="0 0 10 10" refX="4.5" refY="5" markerUnits="userSpaceOnUse" markerWidth="8" markerHeight="8" orient="auto"><path d="M 0 5 L 10 10 L 10 0 z" fill="#7A8AA6"/></marker></defs><text x="369.50" y="13.50" text-anchor="middle" font-family="Inter, Segoe UI, system-ui, -apple-system, sans-serif" font-size="13" fill="#1C2430"><tspan x="369.50" dy="0.00">Recent Unity Catalog</tspan><tspan x="369.50" dy="19.50">Errors</tspan></text><rect x="0.00" y="87.00" width="569.50" height="32.50" fill="#FFFFDE" stroke="none"/><text x="49.44" y="106.50" text-anchor="middle" font-family="Inter, Segoe UI, system-ui, -apple-system, sans-serif" font-size="13" fill="#1C2430"><tspan x="49.44" dy="0.00">404 Errors</tspan></text><rect x="0.00" y="184.50" width="569.50" height="32.50" fill="#FFFFDE" stroke="none"/><text x="49.43" y="204.00" text-anchor="middle" font-family="Inter, Segoe UI, system-ui, -apple-system, sans-serif" font-size="13" fill="#1C2430"><tspan x="49.43" dy="0.00">400 Errors</tspan></text><rect x="169.50" y="121.50" width="240.00" height="22.00" rx="3" fill="#F8FAFF" stroke="#C7D2E5" stroke-width="1"/><text x="86.86" y="126.00" text-anchor="middle" font-family="Inter, Segoe UI, system-ui, -apple-system, sans-serif" font-size="13" fill="#1C2430"><tspan x="86.86" dy="0.00">getTable</tspan><tspan x="86.86" dy="19.50">(rule_eval_audit_log)</tspan></text><rect x="169.50" y="154.00" width="240.00" height="22.00" rx="3" fill="#60a5fa" stroke="#C7D2E5" stroke-width="1"/><text x="87.83" y="168.25" text-anchor="middle" font-family="Inter, Segoe UI, system-ui, -apple-system, sans-serif" font-size="13" fill="#1C2430"><tspan x="87.83" dy="0.00">listSchemas (catalog</tspan></text><rect x="169.50" y="219.00" width="240.00" height="22.00" rx="3" fill="#34d399" stroke="#C7D2E5" stroke-width="1"/><text x="78.98" y="223.50" text-anchor="middle" font-family="Inter, Segoe UI, system-ui, -apple-system, sans-serif" font-size="13" fill="#1C2430"><tspan x="78.98" dy="0.00">createTable</tspan><tspan x="78.98" dy="19.50">(rule_gxp_flg_logic_rc)</tspan></text></svg></div>
+			</td>
+			<td class="render">
+				<div class="render-container"><pre class="mermaid">gantt
+    title Recent Unity Catalog Errors
+    dateFormat  YYYY-MM-DD
+    section 404 Errors
+    getTable (rule_eval_audit_log)    :2025-12-18, 1d
+    listSchemas (catalog: isod)       :2025-12-18, 1d
+    section 400 Errors
+    createTable (rule_gxp_flg_logic_rc) :2025-12-19, 2025-12-22</pre></div>
+			</td>
+		</tr>
+		<tr id="sample_05">
+			<td class="name">
+				<strong>sample_05</strong> ❌
+				<details>
+					<summary>Source</summary>
+					<pre class="source">flowchart TD
+    A[User/System Request] --&gt; B[Authorization Evaluation]
+    B --&gt;|authzEval| C{Access Granted?}
+    C --&gt;|Yes| D[Get Metastore Info]
+    D --&gt; E[Get Table Metadata]
+    E --&gt;|getTable| F[Generate Temporary Credentials]
+    F --&gt;|generateTemporaryTableCredential| G[Access Data]
+    C --&gt;|No| H[Access Denied]
+    
+    I[Background Process] --&gt; J[Metadata &amp; Permissions Snapshot]
+    J --&gt; K[Update Catalog State]
+    
+    L[External Data Access] --&gt; M[Get External Location]
+    M --&gt; N[Validate Storage Credentials]</pre>
+				</details>
+			</td>
+			<td class="render">
+				<div class="render-container"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 60">
+						<rect width="300" height="60" fill="#fee"/>
+						<text x="10" y="35" fill="#c00" font-family="sans-serif" font-size="12">Error: Renderer panicked (unsupported diagram s...</text>
+					</svg></div>
+			</td>
+			<td class="render">
+				<div class="render-container"><pre class="mermaid">flowchart TD
+    A[User/System Request] --> B[Authorization Evaluation]
+    B -->|authzEval| C{Access Granted?}
+    C -->|Yes| D[Get Metastore Info]
+    D --> E[Get Table Metadata]
+    E -->|getTable| F[Generate Temporary Credentials]
+    F -->|generateTemporaryTableCredential| G[Access Data]
+    C -->|No| H[Access Denied]
+    
+    I[Background Process] --> J[Metadata & Permissions Snapshot]
+    J --> K[Update Catalog State]
+    
+    L[External Data Access] --> M[Get External Location]
+    M --> N[Validate Storage Credentials]</pre></div>
+			</td>
+		</tr>
+		<tr id="sample_06">
+			<td class="name">
+				<strong>sample_06</strong> ✅
+				<details>
+					<summary>Source</summary>
+					<pre class="source">sequenceDiagram
+    participant Trigger
+    participant Unity Catalog
+    participant Metadata Store
+    
+    Note over Trigger: Activity Detected&lt;br/&gt;(User queries, schema changes, etc.)
+    Trigger-&gt;&gt;Unity Catalog: Initiate Snapshot
+    Unity Catalog-&gt;&gt;Unity Catalog: Burst: Multiple snapshots&lt;br/&gt;within seconds
+    Unity Catalog-&gt;&gt;Metadata Store: Store snapshot batch
+    
+    Note over Trigger,Metadata Store: Quiet Period (minutes to hours)
+    
+    Note over Trigger: Next Activity Detected
+    Trigger-&gt;&gt;Unity Catalog: Initiate Snapshot
+    Unity Catalog-&gt;&gt;Unity Catalog: Another burst</pre>
+				</details>
+			</td>
+			<td class="render">
+				<div class="render-container"><svg xmlns="http://www.w3.org/2000/svg" width="681.218" height="634.94995" viewBox="0 0 681.218 634.94995"><rect x="0" y="0" width="681.218" height="634.94995" fill="#FFFFFF"/><defs><marker id="arrow-0" viewBox="0 0 10 10" refX="5" refY="5" markerUnits="userSpaceOnUse" markerWidth="8" markerHeight="8" orient="auto"><path d="M 0 0 L 10 5 L 0 10 z" fill="#7A8AA6"/></marker><marker id="arrow-start-0" viewBox="0 0 10 10" refX="4.5" refY="5" markerUnits="userSpaceOnUse" markerWidth="8" markerHeight="8" orient="auto"><path d="M 0 5 L 10 10 L 10 0 z" fill="#7A8AA6"/></marker><marker id="arrow-seq-0" viewBox="-1 0 12 10" refX="7.9" refY="5" markerUnits="userSpaceOnUse" markerWidth="12" markerHeight="12" orient="auto-start-reverse"><path d="M -1 0 L 10 5 L 0 10 z" fill="#7A8AA6" stroke="#7A8AA6"/></marker><marker id="arrow-start-seq-0" viewBox="-1 0 12 10" refX="2.1" refY="5" markerUnits="userSpaceOnUse" markerWidth="12" markerHeight="12" orient="auto"><path d="M 11 0 L 0 5 L 11 10 z" fill="#7A8AA6" stroke="#7A8AA6"/></marker></defs><line x1="116.07" y1="65.00" x2="116.07" y2="509.95" stroke="#7A8AA6" stroke-width="0.5"/><line x1="316.12" y1="65.00" x2="316.12" y2="509.95" stroke="#7A8AA6" stroke-width="0.5"/><line x1="516.17" y1="65.00" x2="516.17" y2="509.95" stroke="#7A8AA6" stroke-width="0.5"/><path d="M 20.00 111.80 L 201.74 111.80 L 212.14 122.20 L 212.14 199.40 L 20.00 199.40 Z" fill="#F7FAFF" stroke="#D7E0F0" stroke-width="1.1"/><polyline points="201.74,111.80 201.74,122.20 212.14,122.20" fill="none" stroke="#D7E0F0" stroke-width="1.0"/><text x="116.07" y="139.35" text-anchor="middle" font-family="Inter, Segoe UI, system-ui, -apple-system, sans-serif" font-size="13" fill="#1C2430"><tspan x="116.07" dy="0.00">Activity Detected</tspan><tspan x="116.07" dy="19.50">(User queries, schema</tspan><tspan x="116.07" dy="19.50">changes, etc.)</tspan></text><path d="M 105.67 326.80 L 516.17 326.80 L 526.57 337.20 L 526.57 390.40 L 105.67 390.40 Z" fill="#F7FAFF" stroke="#D7E0F0" stroke-width="1.1"/><polyline points="516.17,326.80 516.17,337.20 526.57,337.20" fill="none" stroke="#D7E0F0" stroke-width="1.0"/><text x="316.12" y="352.10" text-anchor="middle" font-family="Inter, Segoe UI, system-ui, -apple-system, sans-serif" font-size="13" fill="#1C2430"><tspan x="316.12" dy="0.00">Quiet Period (minutes</tspan><tspan x="316.12" dy="19.50">to hours)</tspan></text><path d="M 21.43 408.60 L 200.30 408.60 L 210.70 419.00 L 210.70 448.20 L 21.43 448.20 Z" fill="#F7FAFF" stroke="#D7E0F0" stroke-width="1.1"/><polyline points="200.30,408.60 200.30,419.00 210.70,419.00" fill="none" stroke="#D7E0F0" stroke-width="1.0"/><text x="116.07" y="431.65" text-anchor="middle" font-family="Inter, Segoe UI, system-ui, -apple-system, sans-serif" font-size="13" fill="#1C2430"><tspan x="116.07" dy="0.00">Next Activity Detected</tspan></text><path d="M 116.07 208.50 L 316.12 208.50" fill="none" stroke="#7A8AA6" stroke-width="2" marker-end="url(#arrow-seq-0)"   /><text x="216.09" y="183.15" text-anchor="middle" font-family="Inter, Segoe UI, system-ui, -apple-system, sans-serif" font-size="13" fill="#1C2430">Initiate Snapshot</text><path d="M 316.118,244.900C326.118,244.900,341.118,239.900,346.118,244.900C351.118,249.900,351.118,269.900,346.118,274.900C341.118,279.900,326.118,274.900,316.118,274.900" fill="none" stroke="#7A8AA6" stroke-width="2" marker-end="url(#arrow-seq-0)"   /><text x="316.12" y="219.55" text-anchor="middle" font-family="Inter, Segoe UI, system-ui, -apple-system, sans-serif" font-size="13" fill="#1C2430">Burst: Multiple
+snapshots
+within seconds</text><path d="M 316.12 281.30 L 516.17 281.30" fill="none" stroke="#7A8AA6" stroke-width="2" marker-end="url(#arrow-seq-0)"   /><text x="416.14" y="255.95" text-anchor="middle" font-family="Inter, Segoe UI, system-ui, -apple-system, sans-serif" font-size="13" fill="#1C2430">Store snapshot batch</text><path d="M 116.07 457.30 L 316.12 457.30" fill="none" stroke="#7A8AA6" stroke-width="2" marker-end="url(#arrow-seq-0)"   /><text x="216.09" y="431.95" text-anchor="middle" font-family="Inter, Segoe UI, system-ui, -apple-system, sans-serif" font-size="13" fill="#1C2430">Initiate Snapshot</text><path d="M 316.118,493.700C326.118,493.700,341.118,488.700,346.118,493.700C351.118,498.700,351.118,518.700,346.118,523.700C341.118,528.700,326.118,523.700,316.118,523.700" fill="none" stroke="#7A8AA6" stroke-width="2" marker-end="url(#arrow-seq-0)"   /><text x="316.12" y="468.35" text-anchor="middle" font-family="Inter, Segoe UI, system-ui, -apple-system, sans-serif" font-size="13" fill="#1C2430">Another burst</text><rect x="441.17" y="0.00" width="150.00" height="65.00" rx="3" ry="3" fill="#F8FAFF" stroke="#C7D2E5" stroke-width="1.0"/><text x="516.17" y="35.75" text-anchor="middle" font-family="Inter, Segoe UI, system-ui, -apple-system, sans-serif" font-size="13" fill="#1C2430"><tspan x="516.17" dy="0.00">Metadata Store</tspan></text><rect x="41.07" y="0.00" width="150.00" height="65.00" rx="3" ry="3" fill="#F8FAFF" stroke="#C7D2E5" stroke-width="1.0"/><text x="116.07" y="35.75" text-anchor="middle" font-family="Inter, Segoe UI, system-ui, -apple-system, sans-serif" font-size="13" fill="#1C2430"><tspan x="116.07" dy="0.00">Trigger</tspan></text><rect x="241.12" y="0.00" width="150.00" height="65.00" rx="3" ry="3" fill="#F8FAFF" stroke="#C7D2E5" stroke-width="1.0"/><text x="316.12" y="35.75" text-anchor="middle" font-family="Inter, Segoe UI, system-ui, -apple-system, sans-serif" font-size="13" fill="#1C2430"><tspan x="316.12" dy="0.00">Unity Catalog</tspan></text><rect x="41.07" y="509.95" width="150.00" height="65.00" rx="3" ry="3" fill="#F8FAFF" stroke="#C7D2E5" stroke-width="1.0"/><text x="116.07" y="545.70" text-anchor="middle" font-family="Inter, Segoe UI, system-ui, -apple-system, sans-serif" font-size="13" fill="#1C2430"><tspan x="116.07" dy="0.00">Trigger</tspan></text><rect x="241.12" y="509.95" width="150.00" height="65.00" rx="3" ry="3" fill="#F8FAFF" stroke="#C7D2E5" stroke-width="1.0"/><text x="316.12" y="545.70" text-anchor="middle" font-family="Inter, Segoe UI, system-ui, -apple-system, sans-serif" font-size="13" fill="#1C2430"><tspan x="316.12" dy="0.00">Unity Catalog</tspan></text><rect x="441.17" y="509.95" width="150.00" height="65.00" rx="3" ry="3" fill="#F8FAFF" stroke="#C7D2E5" stroke-width="1.0"/><text x="516.17" y="545.70" text-anchor="middle" font-family="Inter, Segoe UI, system-ui, -apple-system, sans-serif" font-size="13" fill="#1C2430"><tspan x="516.17" dy="0.00">Metadata Store</tspan></text></svg></div>
+			</td>
+			<td class="render">
+				<div class="render-container"><pre class="mermaid">sequenceDiagram
+    participant Trigger
+    participant Unity Catalog
+    participant Metadata Store
+    
+    Note over Trigger: Activity Detected<br/>(User queries, schema changes, etc.)
+    Trigger->>Unity Catalog: Initiate Snapshot
+    Unity Catalog->>Unity Catalog: Burst: Multiple snapshots<br/>within seconds
+    Unity Catalog->>Metadata Store: Store snapshot batch
+    
+    Note over Trigger,Metadata Store: Quiet Period (minutes to hours)
+    
+    Note over Trigger: Next Activity Detected
+    Trigger->>Unity Catalog: Initiate Snapshot
+    Unity Catalog->>Unity Catalog: Another burst</pre></div>
+			</td>
+		</tr>
+		<tr id="sample_07">
+			<td class="name">
+				<strong>sample_07</strong> ✅
+				<details>
+					<summary>Source</summary>
+					<pre class="source">gantt
+    title NewRelic API Key Lifecycle
+    dateFormat YYYY-MM-DD HH:mm
+    section Secret Operations
+    Secret Created (PUT)     :milestone, 2025-12-22 15:44, 0d
+    First Read Access        :2025-12-22 15:51, 1h
+    Additional Reads         :2025-12-23 01:48, 1h</pre>
+				</details>
+			</td>
+			<td class="render">
+				<div class="render-container"><svg xmlns="http://www.w3.org/2000/svg" width="589" height="236.5" viewBox="0 0 589 236.5"><rect x="0" y="0" width="589" height="236.5" fill="#FFFFFF"/><defs><marker id="arrow-0" viewBox="0 0 10 10" refX="5" refY="5" markerUnits="userSpaceOnUse" markerWidth="8" markerHeight="8" orient="auto"><path d="M 0 0 L 10 5 L 0 10 z" fill="#7A8AA6"/></marker><marker id="arrow-start-0" viewBox="0 0 10 10" refX="4.5" refY="5" markerUnits="userSpaceOnUse" markerWidth="8" markerHeight="8" orient="auto"><path d="M 0 5 L 10 10 L 10 0 z" fill="#7A8AA6"/></marker></defs><text x="369.50" y="13.50" text-anchor="middle" font-family="Inter, Segoe UI, system-ui, -apple-system, sans-serif" font-size="13" fill="#1C2430"><tspan x="369.50" dy="0.00">NewRelic API Key</tspan><tspan x="369.50" dy="19.50">Lifecycle</tspan></text><rect x="0.00" y="87.00" width="569.50" height="32.50" fill="#FFFFDE" stroke="none"/><text x="76.80" y="106.50" text-anchor="middle" font-family="Inter, Segoe UI, system-ui, -apple-system, sans-serif" font-size="13" fill="#1C2430"><tspan x="76.80" dy="0.00">Secret Operations</tspan></text><rect x="169.50" y="121.50" width="240.00" height="22.00" rx="3" fill="#F8FAFF" stroke="#C7D2E5" stroke-width="1"/><text x="85.20" y="135.75" text-anchor="middle" font-family="Inter, Segoe UI, system-ui, -apple-system, sans-serif" font-size="13" fill="#1C2430"><tspan x="85.20" dy="0.00">Secret Created (PUT)</tspan></text><rect x="169.50" y="154.00" width="240.00" height="22.00" rx="3" fill="#60a5fa" stroke="#C7D2E5" stroke-width="1"/><text x="97.76" y="168.25" text-anchor="middle" font-family="Inter, Segoe UI, system-ui, -apple-system, sans-serif" font-size="13" fill="#1C2430"><tspan x="97.76" dy="0.00">First Read Access</tspan></text><rect x="169.50" y="186.50" width="240.00" height="22.00" rx="3" fill="#34d399" stroke="#C7D2E5" stroke-width="1"/><text x="102.20" y="200.75" text-anchor="middle" font-family="Inter, Segoe UI, system-ui, -apple-system, sans-serif" font-size="13" fill="#1C2430"><tspan x="102.20" dy="0.00">Additional Reads</tspan></text></svg></div>
+			</td>
+			<td class="render">
+				<div class="render-container"><pre class="mermaid">gantt
+    title NewRelic API Key Lifecycle
+    dateFormat YYYY-MM-DD HH:mm
+    section Secret Operations
+    Secret Created (PUT)     :milestone, 2025-12-22 15:44, 0d
+    First Read Access        :2025-12-22 15:51, 1h
+    Additional Reads         :2025-12-23 01:48, 1h</pre></div>
+			</td>
+		</tr>
+		<tr id="sample_08">
+			<td class="name">
+				<strong>sample_08</strong> ✅
+				<details>
+					<summary>Source</summary>
+					<pre class="source">gantt
+    title Activity Timeline (December 2025)
+    dateFormat YYYY-MM-DD
+    section Authentication
+    Active Period    :2025-12-01, 2025-12-23
+    section Unity Catalog
+    Active Period    :2025-12-01, 2025-12-23
+    section Clusters
+    Active Period    :2025-12-01, 2025-12-23
+    section Notebooks
+    Active Period    :2025-12-02, 2025-12-23
+    section Jobs
+    Active Period    :2025-12-01, 2025-12-23</pre>
+				</details>
+			</td>
+			<td class="render">
+				<div class="render-container"><svg xmlns="http://www.w3.org/2000/svg" width="589" height="431.5" viewBox="0 0 589 431.5"><rect x="0" y="0" width="589" height="431.5" fill="#FFFFFF"/><defs><marker id="arrow-0" viewBox="0 0 10 10" refX="5" refY="5" markerUnits="userSpaceOnUse" markerWidth="8" markerHeight="8" orient="auto"><path d="M 0 0 L 10 5 L 0 10 z" fill="#7A8AA6"/></marker><marker id="arrow-start-0" viewBox="0 0 10 10" refX="4.5" refY="5" markerUnits="userSpaceOnUse" markerWidth="8" markerHeight="8" orient="auto"><path d="M 0 5 L 10 10 L 10 0 z" fill="#7A8AA6"/></marker></defs><text x="369.50" y="13.50" text-anchor="middle" font-family="Inter, Segoe UI, system-ui, -apple-system, sans-serif" font-size="13" fill="#1C2430"><tspan x="369.50" dy="0.00">Activity Timeline</tspan><tspan x="369.50" dy="19.50">(December 2025)</tspan></text><rect x="0.00" y="87.00" width="569.50" height="32.50" fill="#FFFFDE" stroke="none"/><text x="63.06" y="106.50" text-anchor="middle" font-family="Inter, Segoe UI, system-ui, -apple-system, sans-serif" font-size="13" fill="#1C2430"><tspan x="63.06" dy="0.00">Authentication</tspan></text><rect x="0.00" y="152.00" width="569.50" height="32.50" fill="#FFFFDE" stroke="none"/><text x="60.28" y="171.50" text-anchor="middle" font-family="Inter, Segoe UI, system-ui, -apple-system, sans-serif" font-size="13" fill="#1C2430"><tspan x="60.28" dy="0.00">Unity Catalog</tspan></text><rect x="0.00" y="217.00" width="569.50" height="32.50" fill="#FFFFDE" stroke="none"/><text x="40.74" y="236.50" text-anchor="middle" font-family="Inter, Segoe UI, system-ui, -apple-system, sans-serif" font-size="13" fill="#1C2430"><tspan x="40.74" dy="0.00">Clusters</tspan></text><rect x="0.00" y="282.00" width="569.50" height="32.50" fill="#FFFFDE" stroke="none"/><text x="50.06" y="301.50" text-anchor="middle" font-family="Inter, Segoe UI, system-ui, -apple-system, sans-serif" font-size="13" fill="#1C2430"><tspan x="50.06" dy="0.00">Notebooks</tspan></text><rect x="0.00" y="347.00" width="569.50" height="32.50" fill="#FFFFDE" stroke="none"/><text x="28.06" y="366.50" text-anchor="middle" font-family="Inter, Segoe UI, system-ui, -apple-system, sans-serif" font-size="13" fill="#1C2430"><tspan x="28.06" dy="0.00">Jobs</tspan></text><rect x="169.50" y="121.50" width="240.00" height="22.00" rx="3" fill="#F8FAFF" stroke="#C7D2E5" stroke-width="1"/><text x="115.42" y="135.75" text-anchor="middle" font-family="Inter, Segoe UI, system-ui, -apple-system, sans-serif" font-size="13" fill="#1C2430"><tspan x="115.42" dy="0.00">Active Period</tspan></text><rect x="169.50" y="186.50" width="240.00" height="22.00" rx="3" fill="#60a5fa" stroke="#C7D2E5" stroke-width="1"/><text x="115.42" y="200.75" text-anchor="middle" font-family="Inter, Segoe UI, system-ui, -apple-system, sans-serif" font-size="13" fill="#1C2430"><tspan x="115.42" dy="0.00">Active Period</tspan></text><rect x="169.50" y="251.50" width="240.00" height="22.00" rx="3" fill="#34d399" stroke="#C7D2E5" stroke-width="1"/><text x="115.42" y="265.75" text-anchor="middle" font-family="Inter, Segoe UI, system-ui, -apple-system, sans-serif" font-size="13" fill="#1C2430"><tspan x="115.42" dy="0.00">Active Period</tspan></text><rect x="169.50" y="316.50" width="240.00" height="22.00" rx="3" fill="#a78bfa" stroke="#C7D2E5" stroke-width="1"/><text x="115.42" y="330.75" text-anchor="middle" font-family="Inter, Segoe UI, system-ui, -apple-system, sans-serif" font-size="13" fill="#1C2430"><tspan x="115.42" dy="0.00">Active Period</tspan></text><rect x="169.50" y="381.50" width="240.00" height="22.00" rx="3" fill="#fb923c" stroke="#C7D2E5" stroke-width="1"/><text x="115.42" y="395.75" text-anchor="middle" font-family="Inter, Segoe UI, system-ui, -apple-system, sans-serif" font-size="13" fill="#1C2430"><tspan x="115.42" dy="0.00">Active Period</tspan></text></svg></div>
+			</td>
+			<td class="render">
+				<div class="render-container"><pre class="mermaid">gantt
+    title Activity Timeline (December 2025)
+    dateFormat YYYY-MM-DD
+    section Authentication
+    Active Period    :2025-12-01, 2025-12-23
+    section Unity Catalog
+    Active Period    :2025-12-01, 2025-12-23
+    section Clusters
+    Active Period    :2025-12-01, 2025-12-23
+    section Notebooks
+    Active Period    :2025-12-02, 2025-12-23
+    section Jobs
+    Active Period    :2025-12-01, 2025-12-23</pre></div>
+			</td>
+		</tr>
+		<tr id="sample_09">
+			<td class="name">
+				<strong>sample_09</strong> ✅
+				<details>
+					<summary>Source</summary>
+					<pre class="source">sequenceDiagram
+    participant SA as Service Account
+    participant DB as Databricks
+    
+    Note over SA,DB: Dec 17, 2025
+    SA-&gt;&gt;DB: 00:17:38 - Generate Token
+    SA-&gt;&gt;DB: 00:18:38 - Revoke Token
+    SA-&gt;&gt;DB: 00:20:30 - Generate New Token</pre>
+				</details>
+			</td>
+			<td class="render">
+				<div class="render-container"><svg xmlns="http://www.w3.org/2000/svg" width="840.2" height="374.55" viewBox="0 0 840.2 374.55"><rect x="0" y="0" width="840.2" height="374.55" fill="#FFFFFF"/><defs><marker id="arrow-0" viewBox="0 0 10 10" refX="5" refY="5" markerUnits="userSpaceOnUse" markerWidth="8" markerHeight="8" orient="auto"><path d="M 0 0 L 10 5 L 0 10 z" fill="#7A8AA6"/></marker><marker id="arrow-start-0" viewBox="0 0 10 10" refX="4.5" refY="5" markerUnits="userSpaceOnUse" markerWidth="8" markerHeight="8" orient="auto"><path d="M 0 5 L 10 10 L 10 0 z" fill="#7A8AA6"/></marker><marker id="arrow-seq-0" viewBox="-1 0 12 10" refX="7.9" refY="5" markerUnits="userSpaceOnUse" markerWidth="12" markerHeight="12" orient="auto-start-reverse"><path d="M -1 0 L 10 5 L 0 10 z" fill="#7A8AA6" stroke="#7A8AA6"/></marker><marker id="arrow-start-seq-0" viewBox="-1 0 12 10" refX="2.1" refY="5" markerUnits="userSpaceOnUse" markerWidth="12" markerHeight="12" orient="auto"><path d="M 11 0 L 0 5 L 11 10 z" fill="#7A8AA6" stroke="#7A8AA6"/></marker></defs><line x1="75.00" y1="65.00" x2="75.00" y2="249.55" stroke="#7A8AA6" stroke-width="0.5"/><line x1="275.05" y1="65.00" x2="275.05" y2="249.55" stroke="#7A8AA6" stroke-width="0.5"/><line x1="475.10" y1="65.00" x2="475.10" y2="249.55" stroke="#7A8AA6" stroke-width="0.5"/><line x1="675.15" y1="65.00" x2="675.15" y2="249.55" stroke="#7A8AA6" stroke-width="0.5"/><path d="M 464.70 111.80 L 675.15 111.80 L 685.55 122.20 L 685.55 151.40 L 464.70 151.40 Z" fill="#F7FAFF" stroke="#D7E0F0" stroke-width="1.1"/><polyline points="675.15,111.80 675.15,122.20 685.55,122.20" fill="none" stroke="#D7E0F0" stroke-width="1.0"/><text x="575.12" y="134.85" text-anchor="middle" font-family="Inter, Segoe UI, system-ui, -apple-system, sans-serif" font-size="13" fill="#1C2430"><tspan x="575.12" dy="0.00">Dec 17, 2025</tspan></text><path d="M 475.10 160.50 L 675.15 160.50" fill="none" stroke="#7A8AA6" stroke-width="2" marker-end="url(#arrow-seq-0)"   /><text x="575.12" y="135.15" text-anchor="middle" font-family="Inter, Segoe UI, system-ui, -apple-system, sans-serif" font-size="13" fill="#1C2430">00:17:38 - Generate
+Token</text><path d="M 475.10 196.90 L 675.15 196.90" fill="none" stroke="#7A8AA6" stroke-width="2" marker-end="url(#arrow-seq-0)"   /><text x="575.12" y="171.55" text-anchor="middle" font-family="Inter, Segoe UI, system-ui, -apple-system, sans-serif" font-size="13" fill="#1C2430">00:18:38 - Revoke
+Token</text><path d="M 475.10 233.30 L 675.15 233.30" fill="none" stroke="#7A8AA6" stroke-width="2" marker-end="url(#arrow-seq-0)"   /><text x="575.12" y="207.95" text-anchor="middle" font-family="Inter, Segoe UI, system-ui, -apple-system, sans-serif" font-size="13" fill="#1C2430">00:20:30 - Generate
+New Token</text><rect x="600.15" y="0.00" width="150.00" height="65.00" rx="3" ry="3" fill="#F8FAFF" stroke="#C7D2E5" stroke-width="1.0"/><text x="675.15" y="35.75" text-anchor="middle" font-family="Inter, Segoe UI, system-ui, -apple-system, sans-serif" font-size="13" fill="#1C2430"><tspan x="675.15" dy="0.00">DB</tspan></text><rect x="200.05" y="0.00" width="150.00" height="65.00" rx="3" ry="3" fill="#F8FAFF" stroke="#C7D2E5" stroke-width="1.0"/><text x="275.05" y="35.75" text-anchor="middle" font-family="Inter, Segoe UI, system-ui, -apple-system, sans-serif" font-size="13" fill="#1C2430"><tspan x="275.05" dy="0.00">DB</tspan></text><rect x="400.10" y="0.00" width="150.00" height="65.00" rx="3" ry="3" fill="#F8FAFF" stroke="#C7D2E5" stroke-width="1.0"/><text x="475.10" y="35.75" text-anchor="middle" font-family="Inter, Segoe UI, system-ui, -apple-system, sans-serif" font-size="13" fill="#1C2430"><tspan x="475.10" dy="0.00">SA</tspan></text><rect x="0.00" y="0.00" width="150.00" height="65.00" rx="3" ry="3" fill="#F8FAFF" stroke="#C7D2E5" stroke-width="1.0"/><text x="75.00" y="35.75" text-anchor="middle" font-family="Inter, Segoe UI, system-ui, -apple-system, sans-serif" font-size="13" fill="#1C2430"><tspan x="75.00" dy="0.00">SA</tspan></text><rect x="0.00" y="249.55" width="150.00" height="65.00" rx="3" ry="3" fill="#F8FAFF" stroke="#C7D2E5" stroke-width="1.0"/><text x="75.00" y="285.30" text-anchor="middle" font-family="Inter, Segoe UI, system-ui, -apple-system, sans-serif" font-size="13" fill="#1C2430"><tspan x="75.00" dy="0.00">SA</tspan></text><rect x="200.05" y="249.55" width="150.00" height="65.00" rx="3" ry="3" fill="#F8FAFF" stroke="#C7D2E5" stroke-width="1.0"/><text x="275.05" y="285.30" text-anchor="middle" font-family="Inter, Segoe UI, system-ui, -apple-system, sans-serif" font-size="13" fill="#1C2430"><tspan x="275.05" dy="0.00">DB</tspan></text><rect x="400.10" y="249.55" width="150.00" height="65.00" rx="3" ry="3" fill="#F8FAFF" stroke="#C7D2E5" stroke-width="1.0"/><text x="475.10" y="285.30" text-anchor="middle" font-family="Inter, Segoe UI, system-ui, -apple-system, sans-serif" font-size="13" fill="#1C2430"><tspan x="475.10" dy="0.00">SA</tspan></text><rect x="600.15" y="249.55" width="150.00" height="65.00" rx="3" ry="3" fill="#F8FAFF" stroke="#C7D2E5" stroke-width="1.0"/><text x="675.15" y="285.30" text-anchor="middle" font-family="Inter, Segoe UI, system-ui, -apple-system, sans-serif" font-size="13" fill="#1C2430"><tspan x="675.15" dy="0.00">DB</tspan></text></svg></div>
+			</td>
+			<td class="render">
+				<div class="render-container"><pre class="mermaid">sequenceDiagram
+    participant SA as Service Account
+    participant DB as Databricks
+    
+    Note over SA,DB: Dec 17, 2025
+    SA->>DB: 00:17:38 - Generate Token
+    SA->>DB: 00:18:38 - Revoke Token
+    SA->>DB: 00:20:30 - Generate New Token</pre></div>
+			</td>
+		</tr>
+		<tr id="sample_10">
+			<td class="name">
+				<strong>sample_10</strong> ❌
+				<details>
+					<summary>Source</summary>
+					<pre class="source">flowchart TD
+    Start([User Access Request]) --&gt; Auth{Authentication}
+    
+    Auth --&gt;|Browser Login| AADBrowser[aadBrowserLogin]
+    Auth --&gt;|Token Login| TokenLogin[tokenLogin]
+    Auth --&gt;|AAD Token| AADToken[aadTokenLogin]
+    Auth --&gt;|OIDC| OIDC[oidcTokenAuthorization]
+    
+    AADBrowser --&gt; Session[Session Created]
+    TokenLogin --&gt; Session
+    AADToken --&gt; Session
+    OIDC --&gt; Session
+    
+    Session --&gt; Activities{Platform Activities}
+    
+    Activities --&gt; Clusters[Cluster Operations]
+    Activities --&gt; Jobs[Job Execution]
+    Activities --&gt; Notebooks[Notebook Work]
+    Activities --&gt; Secrets[Secret Access]
+    Activities --&gt; Unity[Unity Catalog]
+    
+    Secrets --&gt; GetSecret[getSecret&lt;br/&gt;Retrieve credentials]
+    Secrets --&gt; PutSecret[putSecret&lt;br/&gt;Store credentials]
+    Secrets --&gt; ListSecret[listSecrets&lt;br/&gt;Enumerate secrets]
+    
+    GetSecret -.-&gt;|Used for| ClusterAuth[Cluster Authentication]
+    GetSecret -.-&gt;|Used for| JobAuth[Job Authentication]
+    GetSecret -.-&gt;|Used for| ExtServices[External Services]
+    
+    ClusterAuth --&gt; Clusters
+    JobAuth --&gt; Jobs
+    
+    Session --&gt; TokenGC[garbageCollectDbToken&lt;br/&gt;Token Cleanup]
+    
+    style Auth fill:#e1f5ff
+    style Session fill:#fff4e1
+    style Secrets fill:#ffe1e1
+    style GetSecret fill:#ffcccc</pre>
+				</details>
+			</td>
+			<td class="render">
+				<div class="render-container"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 60">
+						<rect width="300" height="60" fill="#fee"/>
+						<text x="10" y="35" fill="#c00" font-family="sans-serif" font-size="12">Error: Renderer panicked (unsupported diagram s...</text>
+					</svg></div>
+			</td>
+			<td class="render">
+				<div class="render-container"><pre class="mermaid">flowchart TD
+    Start([User Access Request]) --> Auth{Authentication}
+    
+    Auth -->|Browser Login| AADBrowser[aadBrowserLogin]
+    Auth -->|Token Login| TokenLogin[tokenLogin]
+    Auth -->|AAD Token| AADToken[aadTokenLogin]
+    Auth -->|OIDC| OIDC[oidcTokenAuthorization]
+    
+    AADBrowser --> Session[Session Created]
+    TokenLogin --> Session
+    AADToken --> Session
+    OIDC --> Session
+    
+    Session --> Activities{Platform Activities}
+    
+    Activities --> Clusters[Cluster Operations]
+    Activities --> Jobs[Job Execution]
+    Activities --> Notebooks[Notebook Work]
+    Activities --> Secrets[Secret Access]
+    Activities --> Unity[Unity Catalog]
+    
+    Secrets --> GetSecret[getSecret<br/>Retrieve credentials]
+    Secrets --> PutSecret[putSecret<br/>Store credentials]
+    Secrets --> ListSecret[listSecrets<br/>Enumerate secrets]
+    
+    GetSecret -.->|Used for| ClusterAuth[Cluster Authentication]
+    GetSecret -.->|Used for| JobAuth[Job Authentication]
+    GetSecret -.->|Used for| ExtServices[External Services]
+    
+    ClusterAuth --> Clusters
+    JobAuth --> Jobs
+    
+    Session --> TokenGC[garbageCollectDbToken<br/>Token Cleanup]
+    
+    style Auth fill:#e1f5ff
+    style Session fill:#fff4e1
+    style Secrets fill:#ffe1e1
+    style GetSecret fill:#ffcccc</pre></div>
+			</td>
+		</tr>
+		<tr id="sample_11">
+			<td class="name">
+				<strong>sample_11</strong> ✅
+				<details>
+					<summary>Source</summary>
+					<pre class="source">sequenceDiagram
+    participant User as User/Service Account
+    participant UC as Unity Catalog
+    participant Auth as Authorization
+    participant Storage as Storage Layer
+
+    User-&gt;&gt;UC: getTable Request
+    UC-&gt;&gt;Auth: authzEval (Check Permissions)
+    Auth--&gt;&gt;UC: Authorization Result
+    UC--&gt;&gt;User: Table Metadata
+    
+    User-&gt;&gt;UC: generateTemporaryTableCredential
+    UC-&gt;&gt;Auth: Validate Access
+    Auth--&gt;&gt;UC: Permission Granted
+    UC-&gt;&gt;Storage: Generate SAS Token
+    Storage--&gt;&gt;UC: Credential Created
+    UC--&gt;&gt;User: Temporary Credentials
+    
+    User-&gt;&gt;Storage: Access Table Data</pre>
+				</details>
+			</td>
+			<td class="render">
+				<div class="render-container"><svg xmlns="http://www.w3.org/2000/svg" width="1640.4001" height="607.94995" viewBox="0 0 1640.4001 607.94995"><rect x="0" y="0" width="1640.4001" height="607.94995" fill="#FFFFFF"/><defs><marker id="arrow-0" viewBox="0 0 10 10" refX="5" refY="5" markerUnits="userSpaceOnUse" markerWidth="8" markerHeight="8" orient="auto"><path d="M 0 0 L 10 5 L 0 10 z" fill="#7A8AA6"/></marker><marker id="arrow-start-0" viewBox="0 0 10 10" refX="4.5" refY="5" markerUnits="userSpaceOnUse" markerWidth="8" markerHeight="8" orient="auto"><path d="M 0 5 L 10 10 L 10 0 z" fill="#7A8AA6"/></marker><marker id="arrow-seq-0" viewBox="-1 0 12 10" refX="7.9" refY="5" markerUnits="userSpaceOnUse" markerWidth="12" markerHeight="12" orient="auto-start-reverse"><path d="M -1 0 L 10 5 L 0 10 z" fill="#7A8AA6" stroke="#7A8AA6"/></marker><marker id="arrow-start-seq-0" viewBox="-1 0 12 10" refX="2.1" refY="5" markerUnits="userSpaceOnUse" markerWidth="12" markerHeight="12" orient="auto"><path d="M 11 0 L 0 5 L 11 10 z" fill="#7A8AA6" stroke="#7A8AA6"/></marker></defs><line x1="75.00" y1="65.00" x2="75.00" y2="482.95" stroke="#7A8AA6" stroke-width="0.5"/><line x1="275.05" y1="65.00" x2="275.05" y2="482.95" stroke="#7A8AA6" stroke-width="0.5"/><line x1="475.10" y1="65.00" x2="475.10" y2="482.95" stroke="#7A8AA6" stroke-width="0.5"/><line x1="675.15" y1="65.00" x2="675.15" y2="482.95" stroke="#7A8AA6" stroke-width="0.5"/><line x1="875.20" y1="65.00" x2="875.20" y2="482.95" stroke="#7A8AA6" stroke-width="0.5"/><line x1="1075.25" y1="65.00" x2="1075.25" y2="482.95" stroke="#7A8AA6" stroke-width="0.5"/><line x1="1275.30" y1="65.00" x2="1275.30" y2="482.95" stroke="#7A8AA6" stroke-width="0.5"/><line x1="1475.35" y1="65.00" x2="1475.35" y2="482.95" stroke="#7A8AA6" stroke-width="0.5"/><path d="M 875.20 102.70 L 1075.25 102.70" fill="none" stroke="#7A8AA6" stroke-width="2" marker-end="url(#arrow-seq-0)"   /><text x="975.22" y="77.35" text-anchor="middle" font-family="Inter, Segoe UI, system-ui, -apple-system, sans-serif" font-size="13" fill="#1C2430">getTable Request</text><path d="M 1075.25 139.10 L 1275.30 139.10" fill="none" stroke="#7A8AA6" stroke-width="2" marker-end="url(#arrow-seq-0)"   /><text x="1175.28" y="113.75" text-anchor="middle" font-family="Inter, Segoe UI, system-ui, -apple-system, sans-serif" font-size="13" fill="#1C2430">authzEval (Check
+Permissions)</text><path d="M 1275.30 175.50 L 1075.25 175.50" fill="none" stroke="#7A8AA6" stroke-width="2" marker-end="url(#arrow-seq-0)"  stroke-dasharray="3 3" /><text x="1175.28" y="150.15" text-anchor="middle" font-family="Inter, Segoe UI, system-ui, -apple-system, sans-serif" font-size="13" fill="#1C2430">Authorization Result</text><path d="M 1075.25 211.90 L 875.20 211.90" fill="none" stroke="#7A8AA6" stroke-width="2" marker-end="url(#arrow-seq-0)"  stroke-dasharray="3 3" /><text x="975.22" y="186.55" text-anchor="middle" font-family="Inter, Segoe UI, system-ui, -apple-system, sans-serif" font-size="13" fill="#1C2430">Table Metadata</text><path d="M 875.20 248.30 L 1075.25 248.30" fill="none" stroke="#7A8AA6" stroke-width="2" marker-end="url(#arrow-seq-0)"   /><text x="975.22" y="222.95" text-anchor="middle" font-family="Inter, Segoe UI, system-ui, -apple-system, sans-serif" font-size="13" fill="#1C2430">generateTemporaryTableCredential</text><path d="M 1075.25 284.70 L 1275.30 284.70" fill="none" stroke="#7A8AA6" stroke-width="2" marker-end="url(#arrow-seq-0)"   /><text x="1175.28" y="259.35" text-anchor="middle" font-family="Inter, Segoe UI, system-ui, -apple-system, sans-serif" font-size="13" fill="#1C2430">Validate Access</text><path d="M 1275.30 321.10 L 1075.25 321.10" fill="none" stroke="#7A8AA6" stroke-width="2" marker-end="url(#arrow-seq-0)"  stroke-dasharray="3 3" /><text x="1175.28" y="295.75" text-anchor="middle" font-family="Inter, Segoe UI, system-ui, -apple-system, sans-serif" font-size="13" fill="#1C2430">Permission Granted</text><path d="M 1075.25 357.50 L 1475.35 357.50" fill="none" stroke="#7A8AA6" stroke-width="2" marker-end="url(#arrow-seq-0)"   /><text x="1275.30" y="332.15" text-anchor="middle" font-family="Inter, Segoe UI, system-ui, -apple-system, sans-serif" font-size="13" fill="#1C2430">Generate SAS Token</text><path d="M 1475.35 393.90 L 1075.25 393.90" fill="none" stroke="#7A8AA6" stroke-width="2" marker-end="url(#arrow-seq-0)"  stroke-dasharray="3 3" /><text x="1275.30" y="368.55" text-anchor="middle" font-family="Inter, Segoe UI, system-ui, -apple-system, sans-serif" font-size="13" fill="#1C2430">Credential Created</text><path d="M 1075.25 430.30 L 875.20 430.30" fill="none" stroke="#7A8AA6" stroke-width="2" marker-end="url(#arrow-seq-0)"  stroke-dasharray="3 3" /><text x="975.22" y="404.95" text-anchor="middle" font-family="Inter, Segoe UI, system-ui, -apple-system, sans-serif" font-size="13" fill="#1C2430">Temporary Credentials</text><path d="M 875.20 466.70 L 1475.35 466.70" fill="none" stroke="#7A8AA6" stroke-width="2" marker-end="url(#arrow-seq-0)"   /><text x="1175.28" y="441.35" text-anchor="middle" font-family="Inter, Segoe UI, system-ui, -apple-system, sans-serif" font-size="13" fill="#1C2430">Access Table Data</text><rect x="1200.30" y="0.00" width="150.00" height="65.00" rx="3" ry="3" fill="#F8FAFF" stroke="#C7D2E5" stroke-width="1.0"/><text x="1275.30" y="35.75" text-anchor="middle" font-family="Inter, Segoe UI, system-ui, -apple-system, sans-serif" font-size="13" fill="#1C2430"><tspan x="1275.30" dy="0.00">Auth</tspan></text><rect x="400.10" y="0.00" width="150.00" height="65.00" rx="3" ry="3" fill="#F8FAFF" stroke="#C7D2E5" stroke-width="1.0"/><text x="475.10" y="35.75" text-anchor="middle" font-family="Inter, Segoe UI, system-ui, -apple-system, sans-serif" font-size="13" fill="#1C2430"><tspan x="475.10" dy="0.00">Auth</tspan></text><rect x="1400.35" y="0.00" width="150.00" height="65.00" rx="3" ry="3" fill="#F8FAFF" stroke="#C7D2E5" stroke-width="1.0"/><text x="1475.35" y="35.75" text-anchor="middle" font-family="Inter, Segoe UI, system-ui, -apple-system, sans-serif" font-size="13" fill="#1C2430"><tspan x="1475.35" dy="0.00">Storage</tspan></text><rect x="600.15" y="0.00" width="150.00" height="65.00" rx="3" ry="3" fill="#F8FAFF" stroke="#C7D2E5" stroke-width="1.0"/><text x="675.15" y="35.75" text-anchor="middle" font-family="Inter, Segoe UI, system-ui, -apple-system, sans-serif" font-size="13" fill="#1C2430"><tspan x="675.15" dy="0.00">Storage</tspan></text><rect x="1000.25" y="0.00" width="150.00" height="65.00" rx="3" ry="3" fill="#F8FAFF" stroke="#C7D2E5" stroke-width="1.0"/><text x="1075.25" y="35.75" text-anchor="middle" font-family="Inter, Segoe UI, system-ui, -apple-system, sans-serif" font-size="13" fill="#1C2430"><tspan x="1075.25" dy="0.00">UC</tspan></text><rect x="200.05" y="0.00" width="150.00" height="65.00" rx="3" ry="3" fill="#F8FAFF" stroke="#C7D2E5" stroke-width="1.0"/><text x="275.05" y="35.75" text-anchor="middle" font-family="Inter, Segoe UI, system-ui, -apple-system, sans-serif" font-size="13" fill="#1C2430"><tspan x="275.05" dy="0.00">UC</tspan></text><rect x="800.20" y="0.00" width="150.00" height="65.00" rx="3" ry="3" fill="#F8FAFF" stroke="#C7D2E5" stroke-width="1.0"/><text x="875.20" y="35.75" text-anchor="middle" font-family="Inter, Segoe UI, system-ui, -apple-system, sans-serif" font-size="13" fill="#1C2430"><tspan x="875.20" dy="0.00">User</tspan></text><rect x="0.00" y="0.00" width="150.00" height="65.00" rx="3" ry="3" fill="#F8FAFF" stroke="#C7D2E5" stroke-width="1.0"/><text x="75.00" y="35.75" text-anchor="middle" font-family="Inter, Segoe UI, system-ui, -apple-system, sans-serif" font-size="13" fill="#1C2430"><tspan x="75.00" dy="0.00">User</tspan></text><rect x="0.00" y="482.95" width="150.00" height="65.00" rx="3" ry="3" fill="#F8FAFF" stroke="#C7D2E5" stroke-width="1.0"/><text x="75.00" y="518.70" text-anchor="middle" font-family="Inter, Segoe UI, system-ui, -apple-system, sans-serif" font-size="13" fill="#1C2430"><tspan x="75.00" dy="0.00">User</tspan></text><rect x="200.05" y="482.95" width="150.00" height="65.00" rx="3" ry="3" fill="#F8FAFF" stroke="#C7D2E5" stroke-width="1.0"/><text x="275.05" y="518.70" text-anchor="middle" font-family="Inter, Segoe UI, system-ui, -apple-system, sans-serif" font-size="13" fill="#1C2430"><tspan x="275.05" dy="0.00">UC</tspan></text><rect x="400.10" y="482.95" width="150.00" height="65.00" rx="3" ry="3" fill="#F8FAFF" stroke="#C7D2E5" stroke-width="1.0"/><text x="475.10" y="518.70" text-anchor="middle" font-family="Inter, Segoe UI, system-ui, -apple-system, sans-serif" font-size="13" fill="#1C2430"><tspan x="475.10" dy="0.00">Auth</tspan></text><rect x="600.15" y="482.95" width="150.00" height="65.00" rx="3" ry="3" fill="#F8FAFF" stroke="#C7D2E5" stroke-width="1.0"/><text x="675.15" y="518.70" text-anchor="middle" font-family="Inter, Segoe UI, system-ui, -apple-system, sans-serif" font-size="13" fill="#1C2430"><tspan x="675.15" dy="0.00">Storage</tspan></text><rect x="800.20" y="482.95" width="150.00" height="65.00" rx="3" ry="3" fill="#F8FAFF" stroke="#C7D2E5" stroke-width="1.0"/><text x="875.20" y="518.70" text-anchor="middle" font-family="Inter, Segoe UI, system-ui, -apple-system, sans-serif" font-size="13" fill="#1C2430"><tspan x="875.20" dy="0.00">User</tspan></text><rect x="1000.25" y="482.95" width="150.00" height="65.00" rx="3" ry="3" fill="#F8FAFF" stroke="#C7D2E5" stroke-width="1.0"/><text x="1075.25" y="518.70" text-anchor="middle" font-family="Inter, Segoe UI, system-ui, -apple-system, sans-serif" font-size="13" fill="#1C2430"><tspan x="1075.25" dy="0.00">UC</tspan></text><rect x="1200.30" y="482.95" width="150.00" height="65.00" rx="3" ry="3" fill="#F8FAFF" stroke="#C7D2E5" stroke-width="1.0"/><text x="1275.30" y="518.70" text-anchor="middle" font-family="Inter, Segoe UI, system-ui, -apple-system, sans-serif" font-size="13" fill="#1C2430"><tspan x="1275.30" dy="0.00">Auth</tspan></text><rect x="1400.35" y="482.95" width="150.00" height="65.00" rx="3" ry="3" fill="#F8FAFF" stroke="#C7D2E5" stroke-width="1.0"/><text x="1475.35" y="518.70" text-anchor="middle" font-family="Inter, Segoe UI, system-ui, -apple-system, sans-serif" font-size="13" fill="#1C2430"><tspan x="1475.35" dy="0.00">Storage</tspan></text></svg></div>
+			</td>
+			<td class="render">
+				<div class="render-container"><pre class="mermaid">sequenceDiagram
+    participant User as User/Service Account
+    participant UC as Unity Catalog
+    participant Auth as Authorization
+    participant Storage as Storage Layer
+
+    User->>UC: getTable Request
+    UC->>Auth: authzEval (Check Permissions)
+    Auth-->>UC: Authorization Result
+    UC-->>User: Table Metadata
+    
+    User->>UC: generateTemporaryTableCredential
+    UC->>Auth: Validate Access
+    Auth-->>UC: Permission Granted
+    UC->>Storage: Generate SAS Token
+    Storage-->>UC: Credential Created
+    UC-->>User: Temporary Credentials
+    
+    User->>Storage: Access Table Data</pre></div>
+			</td>
+		</tr>
+		<tr id="sample_12">
+			<td class="name">
+				<strong>sample_12</strong> ✅
+				<details>
+					<summary>Source</summary>
+					<pre class="source">flowchart TD
+    A[Service Account Runs Job/Notebook] --&gt; B{Try to get pip-index-url}
+    B --&gt; C[Query Secret Scope:&lt;br/&gt;databricks-package-management]
+    C --&gt; D[Secret Not Found]
+    D --&gt; E[Error 3002]
+    E --&gt; F[Job/Process Fails or Falls Back]
+    
+    style D fill:#ff6b6b
+    style E fill:#ff6b6b</pre>
+				</details>
+			</td>
+			<td class="render">
+				<div class="render-container"><svg xmlns="http://www.w3.org/2000/svg" width="330.83197" height="760" viewBox="0 0 330.83197 760"><rect x="0" y="0" width="330.83197" height="760" fill="#FFFFFF"/><defs><marker id="arrow-0" viewBox="0 0 10 10" refX="5" refY="5" markerUnits="userSpaceOnUse" markerWidth="8" markerHeight="8" orient="auto"><path d="M 0 0 L 10 5 L 0 10 z" fill="#7A8AA6"/></marker><marker id="arrow-start-0" viewBox="0 0 10 10" refX="4.5" refY="5" markerUnits="userSpaceOnUse" markerWidth="8" markerHeight="8" orient="auto"><path d="M 0 5 L 10 10 L 10 0 z" fill="#7A8AA6"/></marker></defs><path d="M 165.416,86.000C165.416,94.288,165.416,106.719,165.416,110.863C165.416,115.007,165.416,106.719,165.416,110.863C165.416,115.007,165.416,127.439,165.416,135.726" fill="none" stroke="#7A8AA6" stroke-width="2" marker-end="url(#arrow-0)"   stroke-linecap="round" stroke-linejoin="round" /><path d="M 165.416,288.274C165.416,296.561,165.416,308.993,165.416,313.137C165.416,317.281,165.416,308.993,165.416,313.137C165.416,317.281,165.416,329.712,165.416,338.000" fill="none" stroke="#7A8AA6" stroke-width="2" marker-end="url(#arrow-0)"   stroke-linecap="round" stroke-linejoin="round" /><path d="M 165.416,416.000C165.416,424.333,165.416,436.833,165.416,441.000C165.416,445.167,165.416,436.833,165.416,441.000C165.416,445.167,165.416,457.667,165.416,466.000" fill="none" stroke="#7A8AA6" stroke-width="2" marker-end="url(#arrow-0)"   stroke-linecap="round" stroke-linejoin="round" /><path d="M 165.416,520.000C165.416,528.333,165.416,540.833,165.416,545.000C165.416,549.167,165.416,540.833,165.416,545.000C165.416,549.167,165.416,561.667,165.416,570.000" fill="none" stroke="#7A8AA6" stroke-width="2" marker-end="url(#arrow-0)"   stroke-linecap="round" stroke-linejoin="round" /><path d="M 165.416,624.000C165.416,632.333,165.416,644.833,165.416,649.000C165.416,653.167,165.416,644.833,165.416,649.000C165.416,653.167,165.416,665.667,165.416,674.000" fill="none" stroke="#7A8AA6" stroke-width="2" marker-end="url(#arrow-0)"   stroke-linecap="round" stroke-linejoin="round" /><rect x="53.81" y="8.00" width="223.22" height="78.00" rx="3" ry="3" fill="#F8FAFF" stroke="#C7D2E5" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/><text x="165.42" y="40.50" text-anchor="middle" font-family="Inter, Segoe UI, system-ui, -apple-system, sans-serif" font-size="13" fill="#1C2430"><tspan x="165.42" dy="0.00">Service Account Runs</tspan><tspan x="165.42" dy="19.50">Job/Notebook</tspan></text><polygon points="165.42,135.73 241.69,212.00 165.42,288.27 89.14,212.00" fill="#F8FAFF" stroke="#C7D2E5" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/><text x="165.42" y="205.50" text-anchor="middle" font-family="Inter, Segoe UI, system-ui, -apple-system, sans-serif" font-size="13" fill="#1C2430"><tspan x="165.42" dy="0.00">Try to get</tspan><tspan x="165.42" dy="19.50">pip-index-url</tspan></text><rect x="8.00" y="338.00" width="314.83" height="78.00" rx="3" ry="3" fill="#F8FAFF" stroke="#C7D2E5" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/><text x="165.42" y="370.50" text-anchor="middle" font-family="Inter, Segoe UI, system-ui, -apple-system, sans-serif" font-size="13" fill="#1C2430"><tspan x="165.42" dy="0.00">Query Secret Scope:</tspan><tspan x="165.42" dy="19.50">databricks-package-management</tspan></text><rect x="70.05" y="466.00" width="190.74" height="54.00" rx="3" ry="3" fill="#ff6b6b" stroke="#C7D2E5" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/><text x="165.42" y="496.25" text-anchor="middle" font-family="Inter, Segoe UI, system-ui, -apple-system, sans-serif" font-size="13" fill="#1C2430"><tspan x="165.42" dy="0.00">Secret Not Found</tspan></text><rect x="95.43" y="570.00" width="139.97" height="54.00" rx="3" ry="3" fill="#ff6b6b" stroke="#C7D2E5" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/><text x="165.42" y="600.25" text-anchor="middle" font-family="Inter, Segoe UI, system-ui, -apple-system, sans-serif" font-size="13" fill="#1C2430"><tspan x="165.42" dy="0.00">Error 3002</tspan></text><rect x="57.83" y="674.00" width="215.17" height="78.00" rx="3" ry="3" fill="#F8FAFF" stroke="#C7D2E5" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/><text x="165.42" y="706.50" text-anchor="middle" font-family="Inter, Segoe UI, system-ui, -apple-system, sans-serif" font-size="13" fill="#1C2430"><tspan x="165.42" dy="0.00">Job/Process Fails or</tspan><tspan x="165.42" dy="19.50">Falls Back</tspan></text></svg></div>
+			</td>
+			<td class="render">
+				<div class="render-container"><pre class="mermaid">flowchart TD
+    A[Service Account Runs Job/Notebook] --> B{Try to get pip-index-url}
+    B --> C[Query Secret Scope:<br/>databricks-package-management]
+    C --> D[Secret Not Found]
+    D --> E[Error 3002]
+    E --> F[Job/Process Fails or Falls Back]
+    
+    style D fill:#ff6b6b
+    style E fill:#ff6b6b</pre></div>
+			</td>
+		</tr>
+		<tr id="sample_13">
+			<td class="name">
+				<strong>sample_13</strong> ✅
+				<details>
+					<summary>Source</summary>
+					<pre class="source">flowchart LR
+  A[Client/Job starts access] --&gt; B[authzEval&lt;br/&gt;permission check]
+  B --&gt; C[getTable&lt;br/&gt;fetch table metadata]
+  C --&gt; D[generateTemporaryTableCredential&lt;br/&gt;issue short-lived creds]
+  D --&gt; E[Data plane access occurs&lt;br/&gt;(not always logged in UC view)]
+  C --&gt; F[getTagSubentityAssignments&lt;br/&gt;tags/metadata enrichment (optional)]</pre>
+				</details>
+			</td>
+			<td class="render">
+				<div class="render-container"><svg xmlns="http://www.w3.org/2000/svg" width="1345.32" height="282" viewBox="0 0 1345.32 282"><rect x="0" y="0" width="1345.32" height="282" fill="#FFFFFF"/><defs><marker id="arrow-0" viewBox="0 0 10 10" refX="5" refY="5" markerUnits="userSpaceOnUse" markerWidth="8" markerHeight="8" orient="auto"><path d="M 0 0 L 10 5 L 0 10 z" fill="#7A8AA6"/></marker><marker id="arrow-start-0" viewBox="0 0 10 10" refX="4.5" refY="5" markerUnits="userSpaceOnUse" markerWidth="8" markerHeight="8" orient="auto"><path d="M 0 5 L 10 10 L 10 0 z" fill="#7A8AA6"/></marker></defs><path d="M 193.536,147.000C201.774,147.000,214.131,147.000,218.250,147.000C222.369,147.000,214.131,147.000,218.250,147.000C222.369,147.000,234.726,147.000,242.964,147.000" fill="none" stroke="#7A8AA6" stroke-width="2" marker-end="url(#arrow-0)"   stroke-linecap="round" stroke-linejoin="round" /><path d="M 433.572,147.000C441.792,147.000,454.122,147.000,458.232,147.000C462.342,147.000,454.122,147.000,458.232,147.000C462.342,147.000,474.672,147.000,482.892,147.000" fill="none" stroke="#7A8AA6" stroke-width="2" marker-end="url(#arrow-0)"   stroke-linecap="round" stroke-linejoin="round" /><path d="M 695.644,138.000C703.865,138.000,716.196,149.167,720.306,138.000C724.416,126.833,716.196,82.167,720.306,71.000C724.416,59.833,736.747,71.000,744.968,71.000" fill="none" stroke="#7A8AA6" stroke-width="2" marker-end="url(#arrow-0)"   stroke-linecap="round" stroke-linejoin="round" /><path d="M 1068.568,71.000C1076.843,71.000,1089.255,71.000,1093.392,71.000C1097.529,71.000,1089.255,71.000,1093.392,71.000C1097.529,71.000,1109.941,71.000,1118.216,71.000" fill="none" stroke="#7A8AA6" stroke-width="2" marker-end="url(#arrow-0)"   stroke-linecap="round" stroke-linejoin="round" /><path d="M 695.644,156.000C707.739,156.000,725.882,144.833,731.930,156.000C737.978,167.167,725.882,211.833,731.930,223.000C737.978,234.167,756.121,223.000,768.216,223.000" fill="none" stroke="#7A8AA6" stroke-width="2" marker-end="url(#arrow-0)"   stroke-linecap="round" stroke-linejoin="round" /><rect x="8.00" y="108.00" width="185.54" height="78.00" rx="3" ry="3" fill="#F8FAFF" stroke="#C7D2E5" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/><text x="100.77" y="140.50" text-anchor="middle" font-family="Inter, Segoe UI, system-ui, -apple-system, sans-serif" font-size="13" fill="#1C2430"><tspan x="100.77" dy="0.00">Client/Job starts</tspan><tspan x="100.77" dy="19.50">access</tspan></text><rect x="242.96" y="108.00" width="190.61" height="78.00" rx="3" ry="3" fill="#F8FAFF" stroke="#C7D2E5" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/><text x="338.27" y="140.50" text-anchor="middle" font-family="Inter, Segoe UI, system-ui, -apple-system, sans-serif" font-size="13" fill="#1C2430"><tspan x="338.27" dy="0.00">authzEval</tspan><tspan x="338.27" dy="19.50">permission check</tspan></text><rect x="482.89" y="108.00" width="212.75" height="78.00" rx="3" ry="3" fill="#F8FAFF" stroke="#C7D2E5" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/><text x="589.27" y="140.50" text-anchor="middle" font-family="Inter, Segoe UI, system-ui, -apple-system, sans-serif" font-size="13" fill="#1C2430"><tspan x="589.27" dy="0.00">getTable</tspan><tspan x="589.27" dy="19.50">fetch table metadata</tspan></text><rect x="744.97" y="20.00" width="323.60" height="102.00" rx="3" ry="3" fill="#F8FAFF" stroke="#C7D2E5" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/><text x="906.77" y="54.75" text-anchor="middle" font-family="Inter, Segoe UI, system-ui, -apple-system, sans-serif" font-size="13" fill="#1C2430"><tspan x="906.77" dy="0.00">generateTemporaryTableCredential</tspan><tspan x="906.77" dy="19.50">issue short-lived</tspan><tspan x="906.77" dy="19.50">creds</tspan></text><rect x="1118.22" y="8.00" width="219.10" height="126.00" rx="3" ry="3" fill="#F8FAFF" stroke="#C7D2E5" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/><text x="1227.77" y="45.00" text-anchor="middle" font-family="Inter, Segoe UI, system-ui, -apple-system, sans-serif" font-size="13" fill="#1C2430"><tspan x="1227.77" dy="0.00">Data plane access</tspan><tspan x="1227.77" dy="19.50">occurs</tspan><tspan x="1227.77" dy="19.50">(not always logged in</tspan><tspan x="1227.77" dy="19.50">UC view)</tspan></text><rect x="768.22" y="172.00" width="277.10" height="102.00" rx="3" ry="3" fill="#F8FAFF" stroke="#C7D2E5" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/><text x="906.77" y="206.75" text-anchor="middle" font-family="Inter, Segoe UI, system-ui, -apple-system, sans-serif" font-size="13" fill="#1C2430"><tspan x="906.77" dy="0.00">getTagSubentityAssignments</tspan><tspan x="906.77" dy="19.50">tags/metadata</tspan><tspan x="906.77" dy="19.50">enrichment (optional)</tspan></text></svg></div>
+			</td>
+			<td class="render">
+				<div class="render-container"><pre class="mermaid">flowchart LR
+  A[Client/Job starts access] --> B[authzEval<br/>permission check]
+  B --> C[getTable<br/>fetch table metadata]
+  C --> D[generateTemporaryTableCredential<br/>issue short-lived creds]
+  D --> E[Data plane access occurs<br/>(not always logged in UC view)]
+  C --> F[getTagSubentityAssignments<br/>tags/metadata enrichment (optional)]</pre></div>
+			</td>
+		</tr>
+		<tr id="sample_14">
+			<td class="name">
+				<strong>sample_14</strong> ✅
+				<details>
+					<summary>Source</summary>
+					<pre class="source">flowchart LR
+  S[Background services] --&gt; T[metadataAndPermissionsSnapshot]
+  T --&gt; T</pre>
+				</details>
+			</td>
+			<td class="render">
+				<div class="render-container"><svg xmlns="http://www.w3.org/2000/svg" width="600.248" height="70" viewBox="0 0 600.248 70"><rect x="0" y="0" width="600.248" height="70" fill="#FFFFFF"/><defs><marker id="arrow-0" viewBox="0 0 10 10" refX="5" refY="5" markerUnits="userSpaceOnUse" markerWidth="8" markerHeight="8" orient="auto"><path d="M 0 0 L 10 5 L 0 10 z" fill="#7A8AA6"/></marker><marker id="arrow-start-0" viewBox="0 0 10 10" refX="4.5" refY="5" markerUnits="userSpaceOnUse" markerWidth="8" markerHeight="8" orient="auto"><path d="M 0 5 L 10 10 L 10 0 z" fill="#7A8AA6"/></marker></defs><path d="M 224.272,35.000C232.564,35.000,245.002,35.900,249.148,35.000C253.294,34.100,245.002,30.500,249.148,29.600C253.294,28.700,265.732,29.600,274.024,29.600" fill="none" stroke="#7A8AA6" stroke-width="2" marker-end="url(#arrow-0)"   stroke-linecap="round" stroke-linejoin="round" /><path d="M 592.248,35.000C602.248,35.000,617.248,44.500,622.248,35.000C627.248,25.500,653.767,-12.500,622.248,-22.000C590.729,-31.500,464.655,-27.000,433.136,-22.000C401.617,-17.000,433.136,-2.000,433.136,8.000" fill="none" stroke="#7A8AA6" stroke-width="2" marker-end="url(#arrow-0)"   stroke-linecap="round" stroke-linejoin="round" /><rect x="8.00" y="8.00" width="216.27" height="54.00" rx="3" ry="3" fill="#F8FAFF" stroke="#C7D2E5" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/><text x="116.14" y="38.25" text-anchor="middle" font-family="Inter, Segoe UI, system-ui, -apple-system, sans-serif" font-size="13" fill="#1C2430"><tspan x="116.14" dy="0.00">Background services</tspan></text><rect x="274.02" y="8.00" width="318.22" height="54.00" rx="3" ry="3" fill="#F8FAFF" stroke="#C7D2E5" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/><text x="433.14" y="38.25" text-anchor="middle" font-family="Inter, Segoe UI, system-ui, -apple-system, sans-serif" font-size="13" fill="#1C2430"><tspan x="433.14" dy="0.00">metadataAndPermissionsSnapshot</tspan></text></svg></div>
+			</td>
+			<td class="render">
+				<div class="render-container"><pre class="mermaid">flowchart LR
+  S[Background services] --> T[metadataAndPermissionsSnapshot]
+  T --> T</pre></div>
+			</td>
+		</tr>
+		<tr id="sample_15">
+			<td class="name">
+				<strong>sample_15</strong> ✅
+				<details>
+					<summary>Source</summary>
+					<pre class="source">flowchart LR
+  subgraph Background/Governance
+    S[metadataAndPermissionsSnapshot] --&gt; S
+  end
+
+  subgraph Interactive / Data Access
+    A[authzEval] --&gt; A
+    A --&gt; T[getTable]
+    T --&gt; C[generateTemporaryTableCredential]
+    C --&gt; T
+    T --&gt; T
+  end
+
+  T --&gt; G[getTagSubentityAssignments]</pre>
+				</details>
+			</td>
+			<td class="render">
+				<div class="render-container"><svg xmlns="http://www.w3.org/2000/svg" width="1346.668" height="276" viewBox="0 0 1346.668 276"><rect x="0" y="0" width="1346.668" height="276" fill="#FFFFFF"/><defs><marker id="arrow-0" viewBox="0 0 10 10" refX="5" refY="5" markerUnits="userSpaceOnUse" markerWidth="8" markerHeight="8" orient="auto"><path d="M 0 0 L 10 5 L 0 10 z" fill="#7A8AA6"/></marker><marker id="arrow-start-0" viewBox="0 0 10 10" refX="4.5" refY="5" markerUnits="userSpaceOnUse" markerWidth="8" markerHeight="8" orient="auto"><path d="M 0 5 L 10 10 L 10 0 z" fill="#7A8AA6"/></marker></defs><rect x="486.22" y="56.00" width="852.44" height="190.00" rx="10" ry="10" fill="#F7FAFF" stroke="#D7E0F0" stroke-width="1" /><text x="912.45" y="85.50" text-anchor="middle" font-family="Inter, Segoe UI, system-ui, -apple-system, sans-serif" font-size="13" fill="#1C2430"><tspan x="912.45" dy="0.00">Interactive / Data</tspan><tspan x="912.45" dy="19.50">Access</tspan></text><rect x="8.00" y="8.00" width="398.22" height="114.00" rx="10" ry="10" fill="#F7FAFF" stroke="#D7E0F0" stroke-width="1" /><text x="207.11" y="35.25" text-anchor="middle" font-family="Inter, Segoe UI, system-ui, -apple-system, sans-serif" font-size="13" fill="#1C2430"><tspan x="207.11" dy="0.00">Background/Governance</tspan></text><path d="M 366.224,65.000C376.224,65.000,391.224,74.500,396.224,65.000C401.224,55.500,427.743,17.500,396.224,8.000C364.705,-1.500,238.631,3.000,207.112,8.000C175.593,13.000,207.112,28.000,207.112,38.000" fill="none" stroke="#7A8AA6" stroke-width="2" marker-end="url(#arrow-0)"   stroke-linecap="round" stroke-linejoin="round" /><path d="M 658.512,189.000C668.512,189.000,683.512,198.500,688.512,189.000C693.512,179.500,704.536,141.500,688.512,132.000C672.488,122.500,608.392,127.000,592.368,132.000C576.344,137.000,592.368,152.000,592.368,162.000" fill="none" stroke="#7A8AA6" stroke-width="2" marker-end="url(#arrow-0)"   stroke-linecap="round" stroke-linejoin="round" /><path d="M 658.512,194.400C682.273,194.400,717.915,196.200,729.796,194.400C741.677,192.600,717.915,185.400,729.796,183.600C741.677,181.800,777.319,183.600,801.080,183.600" fill="none" stroke="#7A8AA6" stroke-width="2" marker-end="url(#arrow-0)"   stroke-linecap="round" stroke-linejoin="round" /><path d="M 925.656,179.280C930.975,179.280,938.953,187.227,941.612,179.280C944.271,171.333,936.036,139.547,941.612,131.600C947.188,123.653,963.916,131.600,975.068,131.600" fill="none" stroke="#7A8AA6" stroke-width="2" marker-end="url(#arrow-0)"   stroke-linecap="round" stroke-linejoin="round" /><path d="M 975.068,142.400C969.749,142.400,961.771,135.173,959.112,142.400C956.453,149.627,964.688,178.533,959.112,185.760C953.536,192.987,936.808,185.760,925.656,185.760" fill="none" stroke="#7A8AA6" stroke-width="2" marker-end="url(#arrow-0)"   stroke-linecap="round" stroke-linejoin="round" /><path d="M 925.656,189.000C935.656,189.000,950.656,198.500,955.656,189.000C960.656,179.500,971.037,141.500,955.656,132.000C940.275,122.500,878.749,127.000,863.368,132.000C847.987,137.000,863.368,152.000,863.368,162.000" fill="none" stroke="#7A8AA6" stroke-width="2" marker-end="url(#arrow-0)"   stroke-linecap="round" stroke-linejoin="round" /><path d="M 925.656,198.720C873.557,198.720,795.408,191.673,769.358,198.720C743.308,205.767,795.408,233.953,769.358,241.000C743.308,248.047,665.159,241.000,613.060,241.000" fill="none" stroke="#7A8AA6" stroke-width="2" marker-end="url(#arrow-0)"   stroke-linecap="round" stroke-linejoin="round" /><rect x="526.22" y="162.00" width="132.29" height="54.00" rx="3" ry="3" fill="#F8FAFF" stroke="#C7D2E5" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/><text x="592.37" y="192.25" text-anchor="middle" font-family="Inter, Segoe UI, system-ui, -apple-system, sans-serif" font-size="13" fill="#1C2430"><tspan x="592.37" dy="0.00">authzEval</tspan></text><rect x="975.07" y="110.00" width="323.60" height="54.00" rx="3" ry="3" fill="#F8FAFF" stroke="#C7D2E5" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/><text x="1136.87" y="140.25" text-anchor="middle" font-family="Inter, Segoe UI, system-ui, -apple-system, sans-serif" font-size="13" fill="#1C2430"><tspan x="1136.87" dy="0.00">generateTemporaryTableCredential</tspan></text><rect x="613.06" y="214.00" width="277.10" height="54.00" rx="3" ry="3" fill="#F8FAFF" stroke="#C7D2E5" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/><text x="751.61" y="244.25" text-anchor="middle" font-family="Inter, Segoe UI, system-ui, -apple-system, sans-serif" font-size="13" fill="#1C2430"><tspan x="751.61" dy="0.00">getTagSubentityAssignments</tspan></text><rect x="48.00" y="38.00" width="318.22" height="54.00" rx="3" ry="3" fill="#F8FAFF" stroke="#C7D2E5" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/><text x="207.11" y="68.25" text-anchor="middle" font-family="Inter, Segoe UI, system-ui, -apple-system, sans-serif" font-size="13" fill="#1C2430"><tspan x="207.11" dy="0.00">metadataAndPermissionsSnapshot</tspan></text><rect x="801.08" y="162.00" width="124.58" height="54.00" rx="3" ry="3" fill="#F8FAFF" stroke="#C7D2E5" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/><text x="863.37" y="192.25" text-anchor="middle" font-family="Inter, Segoe UI, system-ui, -apple-system, sans-serif" font-size="13" fill="#1C2430"><tspan x="863.37" dy="0.00">getTable</tspan></text></svg></div>
+			</td>
+			<td class="render">
+				<div class="render-container"><pre class="mermaid">flowchart LR
+  subgraph Background/Governance
+    S[metadataAndPermissionsSnapshot] --> S
+  end
+
+  subgraph Interactive / Data Access
+    A[authzEval] --> A
+    A --> T[getTable]
+    T --> C[generateTemporaryTableCredential]
+    C --> T
+    T --> T
+  end
+
+  T --> G[getTagSubentityAssignments]</pre></div>
+			</td>
+		</tr>
+		<tr id="sample_16">
+			<td class="name">
+				<strong>sample_16</strong> ❌
+				<details>
+					<summary>Source</summary>
+					<pre class="source">flowchart TB
+  subgraph Actual Audit Stream (High Volume)
+    S[metadataAndPermissionsSnapshot] --&gt; S
+    S --&gt; S2[metadataAndPermissionsSnapshot]
+    S2 --&gt; S
+    S2 --&gt; S3[metadataAndPermissionsSnapshot]
+    S3 --&gt; S2
+  end
+
+  subgraph Higher-Value Signals (Lower Volume)
+    A[authzEval] --&gt; T[getTable]
+    T --&gt; C[generateTemporaryTableCredential]
+    C --&gt; T
+    P[GRANT/REVOKE / privilege change]
+    D[DROP/ALTER / destructive change]
+  end
+
+  S -. dominates event counts .-&gt; N[High &quot;noise&quot; baseline]
+  N --&gt; Q[Dashboards &amp; queries skew toward snapshots]
+  Q --&gt; I[Harder to see spikes in access / credential issuance / privilege changes]
+  I --&gt; R[More effort needed: filters, separate baselines, targeted alerts]
+
+  style S fill:#f3f4f6,stroke:#6b7280
+  style N fill:#fee2e2,stroke:#991b1b
+  style I fill:#ffedd5,stroke:#9a3412
+  style R fill:#ecfccb,stroke:#3f6212</pre>
+				</details>
+			</td>
+			<td class="render">
+				<div class="render-container"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 60">
+						<rect width="300" height="60" fill="#fee"/>
+						<text x="10" y="35" fill="#c00" font-family="sans-serif" font-size="12">Error: Renderer panicked (unsupported diagram s...</text>
+					</svg></div>
+			</td>
+			<td class="render">
+				<div class="render-container"><pre class="mermaid">flowchart TB
+  subgraph Actual Audit Stream (High Volume)
+    S[metadataAndPermissionsSnapshot] --> S
+    S --> S2[metadataAndPermissionsSnapshot]
+    S2 --> S
+    S2 --> S3[metadataAndPermissionsSnapshot]
+    S3 --> S2
+  end
+
+  subgraph Higher-Value Signals (Lower Volume)
+    A[authzEval] --> T[getTable]
+    T --> C[generateTemporaryTableCredential]
+    C --> T
+    P[GRANT/REVOKE / privilege change]
+    D[DROP/ALTER / destructive change]
+  end
+
+  S -. dominates event counts .-> N[High "noise" baseline]
+  N --> Q[Dashboards & queries skew toward snapshots]
+  Q --> I[Harder to see spikes in access / credential issuance / privilege changes]
+  I --> R[More effort needed: filters, separate baselines, targeted alerts]
+
+  style S fill:#f3f4f6,stroke:#6b7280
+  style N fill:#fee2e2,stroke:#991b1b
+  style I fill:#ffedd5,stroke:#9a3412
+  style R fill:#ecfccb,stroke:#3f6212</pre></div>
+			</td>
+		</tr>
+		</tbody>
+	</table>
+	<script type="module">
+		import mermaid from 'https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.esm.min.mjs';
+		mermaid.initialize({ startOnLoad: true, theme: 'default', securityLevel: 'loose' });
+	</script>
+</body>
+</html>

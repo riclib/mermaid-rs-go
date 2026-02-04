@@ -1,0 +1,14 @@
+flowchart TB
+    A[User/Application Request] --> B{Authorization Check}
+    B -->|authzEval| C[Permission Verified]
+    C --> D[Metadata Operations]
+    D --> E[Get Table Metadata]
+    E --> F[Generate Access Credentials]
+    F --> G[Read/Write Data]
+    
+    D --> H[Metadata Snapshots]
+    D --> I[Tag Management]
+    
+    style B fill:#e1f5ff
+    style F fill:#fff4e1
+    style H fill:#f0f0f0

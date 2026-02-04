@@ -1,0 +1,26 @@
+flowchart TB
+  subgraph Actual Audit Stream (High Volume)
+    S[metadataAndPermissionsSnapshot] --> S
+    S --> S2[metadataAndPermissionsSnapshot]
+    S2 --> S
+    S2 --> S3[metadataAndPermissionsSnapshot]
+    S3 --> S2
+  end
+
+  subgraph Higher-Value Signals (Lower Volume)
+    A[authzEval] --> T[getTable]
+    T --> C[generateTemporaryTableCredential]
+    C --> T
+    P[GRANT/REVOKE / privilege change]
+    D[DROP/ALTER / destructive change]
+  end
+
+  S -. dominates event counts .-> N[High "noise" baseline]
+  N --> Q[Dashboards & queries skew toward snapshots]
+  Q --> I[Harder to see spikes in access / credential issuance / privilege changes]
+  I --> R[More effort needed: filters, separate baselines, targeted alerts]
+
+  style S fill:#f3f4f6,stroke:#6b7280
+  style N fill:#fee2e2,stroke:#991b1b
+  style I fill:#ffedd5,stroke:#9a3412
+  style R fill:#ecfccb,stroke:#3f6212

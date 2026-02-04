@@ -1,0 +1,8 @@
+sequenceDiagram
+    participant SA as Service Account
+    participant DB as Databricks
+    
+    Note over SA,DB: Dec 17, 2025
+    SA->>DB: 00:17:38 - Generate Token
+    SA->>DB: 00:18:38 - Revoke Token
+    SA->>DB: 00:20:30 - Generate New Token
